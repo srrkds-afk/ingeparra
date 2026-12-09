@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+---
+
+<BaseLayout
+  title="Experiencias y Proyectos — INGEPARRA S.A.S. | Obras Reales en Norte de Santander"
+  description="Portafolio real de 38 proyectos ejecutados y supervisados por INGEPARRA S.A.S. en interventoría, construcción, edificaciones, infraestructura deportiva, vías y mitigación en Norte de Santander."
+  canonicalPath="/experiencias"
+>
+  <Navbar />
+  <main id="contenido-principal">
+    <ProjectsSection />
+  </main>
+  <ClosingBand />
+</BaseLayout>

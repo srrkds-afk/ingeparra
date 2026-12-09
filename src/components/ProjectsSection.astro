@@ -43,22 +43,21 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
 
 <section
   id="experiencias"
-  tabindex="-1"
   aria-labelledby="experiencias-heading"
-  class="below-fold-section mx-auto w-full max-w-[1440px] border-t border-[var(--border-hairline)] px-[clamp(16px,2.5vw,36px)] py-[clamp(56px,7vw,96px)]"
+  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(32px,4vw,52px)] pb-[clamp(56px,7vw,96px)]"
 >
-  <!-- Section Header -->
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+  <!-- Page Header -->
+  <div class="reveal-stagger grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
     <div class="lg:col-span-7">
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
         Experiencias · Portafolio de obra real
       </p>
-      <h2
+      <h1
         id="experiencias-heading"
-        class="font-editorial mt-3 mb-0 text-[clamp(1.9rem,3vw,2.7rem)] font-normal leading-[1.14] tracking-[-0.012em] text-[var(--ink-primary)]"
+        class="font-editorial mt-3 mb-0 text-[clamp(2rem,3.1vw,2.85rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
       >
         Proyectos ejecutados y supervisados en terreno
-      </h2>
+      </h1>
     </div>
     <div class="lg:col-span-5">
       <p class="m-0 max-w-[52ch] font-sans text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
@@ -131,7 +130,7 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
                     alt={project.alt}
                     width={project.width}
                     height={project.height}
-                    loading="lazy"
+                    fetchpriority="high"
                     decoding="async"
                     class="project-photo aspect-[16/9]"
                   />
@@ -149,7 +148,7 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
                     alt={project.secondaryImage.alt}
                     width={project.secondaryImage.width}
                     height={project.secondaryImage.height}
-                    loading="lazy"
+                    fetchpriority="high"
                     decoding="async"
                     class="project-photo aspect-[16/9]"
                   />
@@ -208,8 +207,11 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
     }
   </div>
 
-  <!-- Part 2: Complete Historical Portfolio Ledger (All Remaining 25 Verified Projects — Zero Prices, Zero Search) -->
-  <div class="mt-[clamp(56px,7vw,92px)] border-t border-[var(--border-hairline)] pt-10">
+  <!-- Part 2: Complete Historical Portfolio Ledger (Below-the-fold deferred rendering) -->
+  <div
+    id="registro-historico"
+    class="below-fold-section mt-[clamp(56px,7vw,92px)] border-t border-[var(--border-hairline)] pt-10"
+  >
     <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
       <div>
         <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">

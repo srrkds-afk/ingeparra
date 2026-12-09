@@ -2,17 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroSection from '../components/HeroSection.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="INGEPARRA S.A.S. — Construcción, Consultoría e Interventoría de Obra Civil en Cúcuta"
+  description="Interventorías, Asesorías, Consultorías, Servicios y Construcciones Parra S.A.S. Más de 20 años de experiencia en obra civil, interventoría técnica y proyectos llave en mano en Cúcuta y Norte de Santander."
+  canonicalPath="/"
+>
   <Navbar />
   <main id="contenido-principal">
     <HeroSection />
-    <AboutSection />
-    <ProjectsSection />
   </main>
   <ClosingBand />
 </BaseLayout>

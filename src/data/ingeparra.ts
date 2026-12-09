@@ -94,9 +94,9 @@ export const COMPANY = {
 } as const;
 
 export const NAV_ITEMS = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Experiencias', href: '#experiencias' },
+  { label: 'Inicio', href: '/' },
+  { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Experiencias', href: '/experiencias' },
 ] as const;
 
 export const HERO_FOLIOS: HeroFolio[] = [

@@ -1,5 +1,8 @@
 ---
 import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
+
+const normalizePath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
 ---
 
 <footer
@@ -26,21 +29,25 @@ import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
     <div class="flex items-center gap-6">
       <nav aria-label="Navegación de cierre" class="flex items-center gap-5">
         {
-          NAV_ITEMS.map((item) => (
-            <a
-              href={item.href}
-              class="nav-link editorial-label text-[10.5px] font-medium leading-none"
-            >
-              {item.label}
-            </a>
-          ))
+          NAV_ITEMS.map((item) => {
+            const isCurrent = currentPath === normalizePath(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class="nav-link editorial-label text-[10.5px] font-medium leading-none"
+              >
+                {item.label}
+              </a>
+            );
+          })
         }
       </nav>
 
       <!-- Kobu Circular Hairline Back-to-Top Control -->
       <a
-        href="#inicio"
-        aria-label="Volver al inicio"
+        href="#top"
+        aria-label="Volver arriba"
         class="inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] no-underline transition-colors duration-150 hover:border-[var(--accent-petrol)] hover:text-[var(--accent-petrol)]"
       >
         <svg

@@ -49,7 +49,7 @@ const initialFolio = HERO_FOLIOS[0];
           Construcción, consultoría e interventoría de obra civil
         </h1>
         <a
-          href="#experiencias"
+          href="/experiencias"
           aria-label="Ver proyectos y experiencias realizadas"
           class="font-editorial inline-flex items-center text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] no-underline transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
         >
@@ -156,6 +156,52 @@ const initialFolio = HERO_FOLIOS[0];
       </dl>
     </div>
   </div>
+
+  <!-- Editorial Page Links Strip (Same-Tab MPA Continuation) -->
+  <nav
+    aria-label="Explorar secciones del sitio"
+    class="mt-[clamp(28px,3.5vw,44px)] grid grid-cols-1 border-t border-[var(--border-hairline)] sm:grid-cols-2"
+  >
+    <a
+      href="/nosotros"
+      class="group flex items-baseline justify-between gap-4 border-b border-[var(--border-hairline)] py-5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)] sm:border-r sm:border-b-0 sm:pr-8"
+    >
+      <div>
+        <span class="editorial-label block text-[10px] font-semibold text-[var(--accent-terracotta)]">
+          01 · Firma e historia
+        </span>
+        <span class="font-editorial mt-1 block text-[21px] font-normal leading-snug">
+          Conocer a nuestro equipo en Nosotros
+        </span>
+      </div>
+      <span
+        aria-hidden="true"
+        class="font-editorial shrink-0 text-[22px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </a>
+
+    <a
+      href="/experiencias"
+      class="group flex items-baseline justify-between gap-4 py-5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)] sm:pl-8"
+    >
+      <div>
+        <span class="editorial-label block text-[10px] font-semibold text-[var(--accent-amber)]">
+          02 · Portafolio de obra real
+        </span>
+        <span class="font-editorial mt-1 block text-[21px] font-normal leading-snug">
+          Explorar los 38 proyectos en Experiencias
+        </span>
+      </div>
+      <span
+        aria-hidden="true"
+        class="font-editorial shrink-0 text-[22px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </a>
+  </nav>
 </section>
 
 <script>

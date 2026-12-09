@@ -1,33 +1,32 @@
 ---
 import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
+
+const normalizePath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
 ---
 
 <header
-  class="sticky top-0 z-40 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+  class="site-header sticky top-0 z-40 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
 >
   <div
     class="mx-auto grid h-[56px] w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[clamp(16px,2.5vw,36px)]"
   >
     <!-- Left: Clean Editorial Navigation (Inicio · Nosotros · Experiencias) / Mobile Menu Trigger -->
     <div class="flex items-center">
-      <nav
-        data-scrollspy
-        aria-label="Navegación principal"
-        class="hidden items-center gap-7 lg:flex"
-      >
+      <nav aria-label="Navegación principal" class="hidden items-center gap-7 lg:flex">
         {
-          NAV_ITEMS.map((item, idx) => (
-            <a
-              href={item.href}
-              aria-current={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'nav-link editorial-label text-[11px] font-medium leading-none',
-                idx === 0 && 'target-current',
-              ]}
-            >
-              {item.label}
-            </a>
-          ))
+          NAV_ITEMS.map((item) => {
+            const isCurrent = currentPath === normalizePath(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class="nav-link editorial-label text-[11px] font-medium leading-none"
+              >
+                {item.label}
+              </a>
+            );
+          })
         }
       </nav>
 
@@ -56,7 +55,7 @@ import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
 
     <!-- Center: Official Emblem + Brand Wordmark -->
     <a
-      href="#inicio"
+      href="/"
       class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline transition-opacity duration-150 hover:opacity-80"
       aria-label={`${COMPANY.legalName} — Inicio`}
     >
@@ -153,16 +152,25 @@ import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
     </div>
     <nav aria-label="Navegación móvil" class="flex flex-col px-5 py-3">
       {
-        NAV_ITEMS.map((item) => (
-          <a
-            href={item.href}
-            data-mobile-nav-link
-            class="editorial-label flex items-center justify-between border-b border-[var(--border-hairline)] py-3.5 text-[12px] font-medium text-[var(--ink-primary)] no-underline last:border-b-0"
-          >
-            <span>{item.label}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))
+        NAV_ITEMS.map((item) => {
+          const isCurrent = currentPath === normalizePath(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'editorial-label flex items-center justify-between border-b border-[var(--border-hairline)] py-3.5 text-[12px] font-medium no-underline last:border-b-0',
+                isCurrent ? 'text-[var(--accent-petrol)]' : 'text-[var(--ink-primary)]',
+              ]}
+            >
+              <span class="inline-flex items-center gap-2.5">
+                {isCurrent && <span class="kobu-badge-dot" aria-hidden="true" />}
+                <span>{item.label}</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          );
+        })
       }
     </nav>
     <div class="border-t border-[var(--border-hairline)] px-5 py-4">
@@ -244,54 +252,4 @@ import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
   }
 
   mobileTrigger?.addEventListener('click', () => mobileDialog?.showModal());
-
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]')) {
-    link.addEventListener('click', () => {
-      mobileDialog?.close();
-    });
-  }
-
-  // Native CSS Scrollspy aria-current sync + IntersectionObserver fallback
-  const spyNav = document.querySelector<HTMLElement>('nav[data-scrollspy]');
-  const spyLinks = spyNav ? Array.from(spyNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
-
-  if (spyLinks.length > 0) {
-    const supportsScrollTargetGroup =
-      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
-
-    if (supportsScrollTargetGroup) {
-      // Remove fallback class so native :target-current exclusively drives visual state
-      for (const link of spyLinks) {
-        link.classList.remove('target-current');
-      }
-      const syncAriaCurrent = () => {
-        const currentLink = spyNav?.querySelector<HTMLAnchorElement>('a:target-current');
-        for (const link of spyLinks) {
-          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
-        }
-      };
-      syncAriaCurrent();
-      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
-    } else {
-      const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const id = entry.target.getAttribute('id');
-            for (const link of spyLinks) {
-              const isActive = link.getAttribute('href') === `#${id}`;
-              link.classList.toggle('target-current', isActive);
-              link.setAttribute('aria-current', isActive ? 'true' : 'false');
-            }
-          }
-        },
-        { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-      );
-
-      for (const section of sections) {
-        observer.observe(section);
-      }
-    }
-  }
 </script>

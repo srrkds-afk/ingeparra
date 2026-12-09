@@ -196,7 +196,18 @@ section[id]:focus {
   outline: none;
 }
 
-/* Defer rendering for heavy below-the-fold sections only (never above-the-fold hero) */
+/* Native Cross-Document View Transitions for smooth same-tab MPA navigation */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* Defer rendering for heavy below-the-fold sections only (never above-the-fold content) */
 .below-fold-section {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 960px;
@@ -236,12 +247,7 @@ section[id]:focus {
   font-family: var(--font-display);
 }
 
-/* Native CSS Scrollspy container + Fallback */
-nav[data-scrollspy] {
-  scroll-target-group: auto;
-}
-
-/* Nav link editorial hairline underline hover & active scrollspy state */
+/* Nav link editorial hairline underline hover & active page indicator (color + underline, WCAG 1.4.1) */
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -269,13 +275,13 @@ nav[data-scrollspy] {
 
 .nav-link:hover,
 .nav-link:focus-visible,
-nav[data-scrollspy] .nav-link:is(:target-current, .target-current) {
+.nav-link[aria-current="page"] {
   color: var(--accent-petrol);
 }
 
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
-nav[data-scrollspy] .nav-link:is(:target-current, .target-current)::after {
+.nav-link[aria-current="page"]::after {
   transform: scaleX(1);
 }
 

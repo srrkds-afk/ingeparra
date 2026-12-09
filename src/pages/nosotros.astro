@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+---
+
+<BaseLayout
+  title="Nosotros — INGEPARRA S.A.S. | Ingeniería y Construcción en Cúcuta"
+  description="Conoce a INGEPARRA S.A.S.: firma privada de ingeniería civil, construcción llave en mano e interventoría liderada por la Ing. Lidia Shirley Parra García con más de 20 años de trayectoria en Norte de Santander."
+  canonicalPath="/nosotros"
+>
+  <Navbar />
+  <main id="contenido-principal">
+    <AboutSection />
+  </main>
+  <ClosingBand />
+</BaseLayout>

@@ -34,11 +34,11 @@ Architectural editorial monograph inspired by Kobu's disciplined restraint, re-e
 - **Editorial Display (`--font-display`):** `'Jost', 'Gill Sans', 'Gill Sans MT', ui-sans-serif, system-ui, sans-serif` — weights `400`, `500` for headings, brand wordmark, and key figures.
 - **Clean UI & Editorial Sans (`--font-sans`):** `'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif` — weights `400`, `500`, `600` for body copy, navigation, badges, and metadata labels (`letter-spacing: 0.12em–0.14em` on uppercase labels, `font-variant-numeric: tabular-nums`). Zero monospace/robotic fonts.
 
-## Navigation & Information Architecture (Current Scope)
-- **Top Navbar:** Exclusively `Inicio`, `Nosotros`, `Experiencias` on the left (with native CSS `scroll-target-group: auto` scrollspy + `IntersectionObserver` fallback), centered official emblem + `INGEPARRA` wordmark, and theme toggle on the right. Zero search inputs or search modals.
-- **Section 1 (`#inicio`):** Clean full-bleed architectural hero (zero interventoría badges on top) + institutional summary ledger.
-- **Section 2 (`#nosotros`):** Asymmetric editorial monograph with real team & concrete-pouring photography, Misión, Visión (Industria 4.0 & SST), Propuesta de Valor, Política de Calidad, 5 Valores, 3 Áreas de Especialidad, and Dirección Técnica.
-- **Section 3 (`#experiencias`):** Discipline tags (`Todos`, `Interventoría`, `Construcción`, `Edificaciones`, `Mitigación y Protección`) placed exclusively inside the projects section; asymmetric photographic showcase of all 13 real pictured brochure works + full hairline ledger of all 25 additional executed projects.
+## Navigation & Information Architecture (Current Scope — Multi-Page Same-Tab)
+- **Top Navbar:** Exclusively `Inicio` (`/`), `Nosotros` (`/nosotros`), and `Experiencias` (`/experiencias`) on the left with build-time `aria-current="page"` (petrol color + `#FEB801` active underline), centered official emblem + `INGEPARRA` wordmark, and theme toggle on the right. Zero search inputs, zero `target="_blank"`, and native CSS `@view-transition { navigation: auto; }` for smooth same-tab transitions.
+- **Page 1 (`/` — Inicio):** Clean full-bleed architectural hero (zero interventoría badges on top) + institutional summary ledger + quiet editorial continuation links to `/nosotros` and `/experiencias`.
+- **Page 2 (`/nosotros` — Nosotros):** Dedicated page featuring asymmetric editorial monograph with real team & concrete-pouring photography, Misión, Visión (Industria 4.0 & SST), Propuesta de Valor, Política de Calidad, 5 Valores, 3 Áreas de Especialidad, and Dirección Técnica.
+- **Page 3 (`/experiencias` — Experiencias):** Dedicated page featuring discipline tags (`Todos`, `Interventoría`, `Construcción`, `Edificaciones`, `Mitigación y Protección`) placed exclusively inside the projects view; asymmetric photographic showcase of all 13 real pictured brochure works + full hairline ledger of all 25 additional executed projects.
 - **Closing Band:** Minimal Kobu hairline footer with giant edge-to-edge `INGEPARRA` display wordmark, Cúcuta address, email, and back-to-top anchor.
 
 ## Shapes, Elevation & Bans

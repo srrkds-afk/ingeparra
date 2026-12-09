@@ -4,22 +4,21 @@ import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
 
 <section
   id="nosotros"
-  tabindex="-1"
   aria-labelledby="nosotros-heading"
-  class="below-fold-section mx-auto w-full max-w-[1440px] border-t border-[var(--border-hairline)] px-[clamp(16px,2.5vw,36px)] py-[clamp(56px,7vw,96px)]"
+  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(32px,4vw,52px)] pb-[clamp(56px,7vw,96px)]"
 >
-  <!-- Editorial Section Intro -->
-  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+  <!-- Editorial Page Intro -->
+  <div class="reveal-stagger grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
     <div class="lg:col-span-7">
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
         Nosotros · Firma privada de ingeniería y construcción
       </p>
-      <h2
+      <h1
         id="nosotros-heading"
-        class="font-editorial mt-3 mb-0 text-[clamp(1.9rem,3vw,2.7rem)] font-normal leading-[1.14] tracking-[-0.012em] text-[var(--ink-primary)]"
+        class="font-editorial mt-3 mb-0 text-[clamp(2rem,3.1vw,2.85rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
       >
         Ingeniería hecha en campo, con equipo propio y respaldo real
-      </h2>
+      </h1>
     </div>
     <div class="lg:col-span-5">
       <p class="m-0 max-w-[52ch] font-sans text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
@@ -42,7 +41,7 @@ import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
             alt="Equipo de obra de INGEPARRA S.A.S. realizando fundición de losa estructural con bomba de concreto"
             width="658"
             height="493"
-            loading="lazy"
+            fetchpriority="high"
             decoding="async"
             class="block aspect-[16/10] w-full object-cover object-center"
           />
@@ -201,5 +200,23 @@ import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
         ))
       }
     </ol>
+  </div>
+
+  <!-- Quiet Editorial Link to Experiencias -->
+  <div class="mt-10 flex justify-end">
+    <a
+      href="/experiencias"
+      class="group inline-flex items-baseline gap-2.5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)]"
+    >
+      <span class="font-editorial text-[21px] font-normal">
+        Ver proyectos y experiencias realizadas
+      </span>
+      <span
+        aria-hidden="true"
+        class="font-editorial text-[21px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </a>
   </div>
 </section>
