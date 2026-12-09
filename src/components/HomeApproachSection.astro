@@ -10,12 +10,9 @@ import { HOME_APPROACH_STEPS, HOME_SHOWCASE_WORKS } from '../data/ingeparra';
   <!-- Top Row: How We Work -->
   <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-5">
-      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
-        Nuestra forma de trabajar · Del papel al terreno
-      </p>
       <h2
         id="home-approach-heading"
-        class="font-editorial mt-3.5 mb-0 text-[clamp(2rem,3.2vw,2.8rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
+        class="font-editorial m-0 text-[clamp(2rem,3.2vw,2.8rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
       >
         Acompañamos cada etapa para que construyas con tranquilidad
       </h2>
@@ -32,10 +29,7 @@ import { HOME_APPROACH_STEPS, HOME_SHOWCASE_WORKS } from '../data/ingeparra';
           HOME_APPROACH_STEPS.map((step) => (
             <li class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
               <div class="sm:col-span-5">
-                <span class="editorial-label text-[11px] font-semibold tracking-[0.18em] text-[var(--accent-amber)]">
-                  {step.index}
-                </span>
-                <h3 class="font-editorial mt-1.5 mb-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
+                <h3 class="font-editorial m-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
                   {step.title}
                 </h3>
               </div>

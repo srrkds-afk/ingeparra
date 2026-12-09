@@ -158,14 +158,9 @@ import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
       {
         SPECIALTY_AREAS.map((area) => (
           <article class="border-t border-[var(--border-hairline)] pt-5">
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="editorial-label text-[11px] font-semibold text-[var(--accent-amber)]">
-                {area.index}
-              </span>
-              <span class="editorial-label text-[10px] font-medium text-[var(--ink-muted)]">
-                {area.countLabel}
-              </span>
-            </div>
+            <span class="editorial-label block text-[10px] font-medium text-[var(--ink-muted)]">
+              {area.countLabel}
+            </span>
             <h3 class="font-editorial mt-3 mb-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
               {area.title}
             </h3>
@@ -186,10 +181,7 @@ import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
     <ol class="m-0 mt-5 list-none divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)] p-0">
       {
         COMPANY_VALUES.map((val) => (
-          <li class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[56px_240px_1fr] md:items-baseline md:gap-6">
-            <span class="editorial-label text-[11px] font-semibold text-[var(--accent-amber)]">
-              {val.index}
-            </span>
+          <li class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[240px_1fr] md:items-baseline md:gap-8">
             <h3 class="font-editorial m-0 text-[18px] font-medium leading-snug text-[var(--ink-primary)]">
               {val.title}
             </h3>
