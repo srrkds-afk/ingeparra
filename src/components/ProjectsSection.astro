@@ -5,38 +5,45 @@ import {
   PROJECT_DISCIPLINES,
 } from '../data/ingeparra';
 
-// Kobu asymmetric column spans for the 13 photographic works when viewing "Todos"
-const ASYMMETRIC_SPANS = [
-  'md:col-span-12', // 0: Casa Campestre Recta Corozal (Diptych Lead)
-  'md:col-span-7', // 1: Parque Barrio Claret
-  'md:col-span-5', // 2: Aula Múltiple Ocaña
-  'md:col-span-5', // 3: Proyectos Municipales (Portrait surveyor)
-  'md:col-span-7', // 4: Coliseo Eustorgio Colmenares
-  'md:col-span-6', // 5: Pista Atletismo Centenario
-  'md:col-span-6', // 6: Garita Policía Barrio Bogotá
-  'md:col-span-4', // 7: Vías Terciarias Placa Huella
-  'md:col-span-4', // 8: Ronda Hídrica Ábrego
-  'md:col-span-4', // 9: Pavimentación Vías Urbanas
-  'md:col-span-4', // 10: Dormitorios Policía Metropolitana
-  'md:col-span-4', // 11: Remodelación Medimás Cúcuta
-  'md:col-span-4', // 12: Caseta Portería Norgas
-] as const;
+interface GalleryPhoto {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  discipline: string;
+  alignTop?: boolean;
+  countsAsProject: boolean;
+}
 
-const ASPECT_CLASSES = [
-  'aspect-[16/8]', // 0: Diptych sides
-  'aspect-[16/10]', // 1: Parque Claret
-  'aspect-[4/3]', // 2: Aula Múltiple
-  'aspect-[4/5] md:aspect-[40/43]', // 3: Portrait surveyor (fits nicely next to Coliseo!)
-  'aspect-[16/11]', // 4: Coliseo Colmenares
-  'aspect-[16/10]', // 5: Pista Centenario
-  'aspect-[16/10]', // 6: Garita Policía Bogotá
-  'aspect-[16/10]', // 7: Vías terciarias
-  'aspect-[16/10]', // 8: Ronda hídrica Ábrego
-  'aspect-[16/10]', // 9: Vías urbanas
-  'aspect-[16/10]', // 10: Dormitorios Policía
-  'aspect-[16/10]', // 11: Medimás
-  'aspect-[16/10]', // 12: Norgas
-] as const;
+const GALLERY_PHOTOS: GalleryPhoto[] = FEATURED_PROJECTS.flatMap((project) => {
+  const items: GalleryPhoto[] = [
+    {
+      id: project.id,
+      src: project.image,
+      width: project.width,
+      height: project.height,
+      alt: project.alt,
+      discipline: project.discipline,
+      alignTop: project.id === 'proyectos-municipales',
+      countsAsProject: true,
+    },
+  ];
+
+  if (project.secondaryImage) {
+    items.push({
+      id: `${project.id}-diseno`,
+      src: project.secondaryImage.src,
+      width: project.secondaryImage.width,
+      height: project.secondaryImage.height,
+      alt: project.secondaryImage.alt,
+      discipline: project.discipline,
+      countsAsProject: false,
+    });
+  }
+
+  return items;
+});
 
 const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.length;
 ---
@@ -101,113 +108,38 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
     </p>
   </div>
 
-  <!-- Part 1: Kobu Asymmetric Photographic Showcase (All 13 Illustrated Brochure Works) -->
+  <!-- Part 1: Uniform Proportional Photo-Only Gallery (All Photos Same 4:3 Size, Zero Titles) -->
   <div
     id="projects-gallery"
-    data-filtered="false"
-    class="mt-[clamp(32px,4vw,52px)] grid grid-cols-1 gap-x-7 gap-y-[clamp(36px,4.5vw,56px)] md:grid-cols-12"
+    class="mt-[clamp(32px,4vw,48px)] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
   >
     {
-      FEATURED_PROJECTS.map((project, idx) => {
-        const defaultSpan = ASYMMETRIC_SPANS[idx] ?? 'md:col-span-6';
-        const filteredSpan = project.secondaryImage ? 'md:col-span-12' : 'md:col-span-6';
-        const aspectClass = ASPECT_CLASSES[idx] ?? 'aspect-[16/10]';
-
-        return (
-          <article
-            data-project-item
-            data-project-card
-            data-discipline={project.discipline}
-            data-default-span={defaultSpan}
-            data-filtered-span={filteredSpan}
-            class:list={['project-card flex flex-col', defaultSpan]}
-          >
-            {project.secondaryImage ? (
-              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    width={project.width}
-                    height={project.height}
-                    fetchpriority="high"
-                    decoding="async"
-                    class="project-photo aspect-[16/9]"
-                  />
-                  <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
-                    <span class="kobu-badge">
-                      <span class="kobu-badge-dot" aria-hidden="true" />
-                      <span>{project.badge}</span>
-                    </span>
-                  </div>
-                </div>
-
-                <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-                  <img
-                    src={project.secondaryImage.src}
-                    alt={project.secondaryImage.alt}
-                    width={project.secondaryImage.width}
-                    height={project.secondaryImage.height}
-                    fetchpriority="high"
-                    decoding="async"
-                    class="project-photo aspect-[16/9]"
-                  />
-                  <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
-                    <span class="kobu-badge">
-                      <span class="kobu-badge-dot" aria-hidden="true" />
-                      <span>{project.secondaryImage.caption}</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  width={project.width}
-                  height={project.height}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    'project-photo',
-                    aspectClass,
-                    project.id === 'proyectos-municipales' && 'object-top',
-                  ]}
-                />
-                <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
-                  <span class="kobu-badge">
-                    <span class="kobu-badge-dot" aria-hidden="true" />
-                    <span>{project.badge}</span>
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <!-- Kobu Editorial Caption Below Photograph (Zero Card Background, Zero Shadow, Zero Price) -->
-            <div class="mt-3.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-              <h3 class="font-editorial m-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
-                {project.title}
-              </h3>
-              <span class="editorial-label shrink-0 text-[10px] font-medium text-[var(--accent-terracotta)]">
-                {project.client}
-              </span>
-            </div>
-
-            <p class="editorial-label mt-1.5 mb-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
-              {project.location}
-            </p>
-
-            <p class="mt-2 mb-0 max-w-[62ch] font-sans text-[14px] leading-[1.56] text-[var(--ink-secondary)]">
-              {project.description}
-            </p>
-          </article>
-        );
-      })
+      GALLERY_PHOTOS.map((photo, idx) => (
+        <figure
+          data-filterable
+          data-project-item={photo.countsAsProject ? 'true' : undefined}
+          data-discipline={photo.discipline}
+          class="project-card m-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            fetchpriority={idx < 3 ? 'high' : undefined}
+            loading={idx < 3 ? undefined : 'lazy'}
+            decoding="async"
+            class:list={[
+              'project-photo aspect-[4/3] w-full object-cover',
+              photo.alignTop ? 'object-top' : 'object-center',
+            ]}
+          />
+        </figure>
+      ))
     }
   </div>
 
-  <!-- Part 2: Complete Historical Portfolio Ledger (Below-the-fold deferred rendering) -->
+  <!-- Part 2: Complete Historical Portfolio Ledger (All Project Names Preserved) -->
   <div
     id="registro-historico"
     class="below-fold-section mt-[clamp(56px,7vw,92px)] border-t border-[var(--border-hairline)] pt-10"
@@ -217,9 +149,9 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
         <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
           Trayectoria completa de obras y supervisiones
         </p>
-        <h3 class="font-editorial mt-2 mb-0 text-[clamp(1.45rem,2.1vw,1.95rem)] font-normal leading-[1.2] text-[var(--ink-primary)]">
+        <h2 class="font-editorial mt-2 mb-0 text-[clamp(1.45rem,2.1vw,1.95rem)] font-normal leading-[1.2] text-[var(--ink-primary)]">
           Más proyectos ejecutados por nuestro equipo
-        </h3>
+        </h2>
       </div>
       <p class="editorial-label m-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
         Registro histórico real · 2002 – 2019
@@ -233,7 +165,8 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
       {
         EXECUTED_PROJECTS_LEDGER.map((item) => (
           <li
-            data-project-item
+            data-filterable
+            data-project-item="true"
             data-discipline={item.discipline}
             class="grid grid-cols-1 gap-3 py-4.5 lg:grid-cols-[190px_1fr_230px_76px] lg:items-baseline lg:gap-6"
           >
@@ -271,17 +204,8 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
   const filterButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-discipline-filter]'),
   );
-  const projectItems = Array.from(document.querySelectorAll<HTMLElement>('[data-project-item]'));
-  const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const filterableItems = Array.from(document.querySelectorAll<HTMLElement>('[data-filterable]'));
   const countLabel = document.getElementById('projects-count-label');
-
-  const ALL_SPAN_CLASSES = [
-    'md:col-span-12',
-    'md:col-span-7',
-    'md:col-span-6',
-    'md:col-span-5',
-    'md:col-span-4',
-  ];
 
   function applyDisciplineFilter(selected: string) {
     const isAll = selected === 'Todos';
@@ -291,19 +215,10 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
       btn.setAttribute('aria-pressed', btn.dataset.disciplineFilter === selected ? 'true' : 'false');
     }
 
-    for (const item of projectItems) {
+    for (const item of filterableItems) {
       const match = isAll || item.dataset.discipline === selected;
       item.hidden = !match;
-      if (match) visibleCount++;
-    }
-
-    // Normalize grid spans when filtered so no orphan narrow columns remain
-    for (const card of projectCards) {
-      card.classList.remove(...ALL_SPAN_CLASSES);
-      const targetSpan = isAll
-        ? (card.dataset.defaultSpan ?? 'md:col-span-6')
-        : (card.dataset.filteredSpan ?? 'md:col-span-6');
-      card.classList.add(targetSpan);
+      if (match && item.dataset.projectItem === 'true') visibleCount++;
     }
 
     if (countLabel) {
