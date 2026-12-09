@@ -51,7 +51,7 @@ const initialFolio = HERO_FOLIOS[0];
     <div class="min-w-0">
       <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <h1
-          class="m-0 font-sans text-[clamp(1.65rem,2.4vw,2.25rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[var(--ink-primary)]"
+          class="font-editorial m-0 text-[clamp(1.7rem,2.45vw,2.3rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[var(--ink-primary)]"
         >
           Interventoría, consultoría y construcción de obra civil
         </h1>
@@ -59,7 +59,7 @@ const initialFolio = HERO_FOLIOS[0];
           type="button"
           data-open-directory="Obras"
           aria-label="Explorar portafolio de obras e interventorías"
-          class="inline-flex cursor-pointer items-center border-0 bg-transparent p-0 font-sans text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
+          class="font-editorial inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
         >
           <span aria-hidden="true">↗</span>
         </button>
@@ -67,7 +67,7 @@ const initialFolio = HERO_FOLIOS[0];
 
       <p
         id="hero-work-caption"
-        class="mono-tag mt-[8px] mb-0 text-[11px] font-normal leading-[1.5] text-[var(--ink-muted)]"
+        class="editorial-label mt-[8px] mb-0 text-[11px] font-medium leading-[1.55] text-[var(--ink-muted)]"
       >
         <span id="hero-work-title" class="text-[var(--ink-secondary)]">
           {initialFolio.workTitle}
@@ -79,15 +79,15 @@ const initialFolio = HERO_FOLIOS[0];
       </p>
     </div>
 
-    <!-- Right Anchor: Trajectory Stamp + Quiet Folio Switcher -->
+    <!-- Right Anchor: Entity & Scope + Quiet Folio Switcher (Zero Prices) -->
     <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
       <p
         id="hero-right-anchor"
-        class="mono-tag m-0 text-[11px] font-normal leading-[1.43] text-[var(--ink-primary)]"
+        class="editorial-label m-0 text-[11px] font-medium leading-[1.45] text-[var(--ink-primary)]"
       >
         <span id="hero-work-entity">{initialFolio.entity}</span>
         <span class="mx-2 text-[var(--accent-amber)]" aria-hidden="true">/</span>
-        <span id="hero-work-value">{initialFolio.valueSmmlv}</span>
+        <span id="hero-work-scope" class="text-[var(--ink-muted)]">{initialFolio.scopeLabel}</span>
       </p>
 
       <div
@@ -95,7 +95,9 @@ const initialFolio = HERO_FOLIOS[0];
         role="group"
         aria-label="Seleccionar obra destacada en portada"
       >
-        <span class="mono-tag text-[10px] text-[var(--ink-muted)]">Obra en portada</span>
+        <span class="editorial-label text-[10px] font-medium text-[var(--ink-muted)]">
+          Obra en portada
+        </span>
         <div class="flex items-center gap-3">
           {
             HERO_FOLIOS.map((folio, idx) => (
@@ -107,7 +109,7 @@ const initialFolio = HERO_FOLIOS[0];
                 data-location={folio.location}
                 data-ref={folio.contractRef}
                 data-entity={folio.entity}
-                data-value={folio.valueSmmlv}
+                data-scope={folio.scopeLabel}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 aria-label={`Ver obra ${folio.index}: ${folio.workTitle}`}
                 class="folio-btn"
@@ -126,41 +128,41 @@ const initialFolio = HERO_FOLIOS[0];
     class="reveal-stagger reveal-delay-2 mt-[clamp(24px,3vw,36px)] grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-[20px] lg:grid-cols-[1.35fr_1.05fr_1.4fr] lg:gap-10"
   >
     <div>
-      <p class="mono-tag m-0 text-[10px] font-medium text-[var(--accent-petrol)]">
+      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
         {COMPANY.legalName} · Desde {COMPANY.founded} ({COMPANY.priorExperienceYears} años de trayectoria)
       </p>
-      <p class="mt-2 mb-0 max-w-[46ch] font-sans text-[15px] leading-[1.48] text-[var(--ink-secondary)]">
+      <p class="mt-2 mb-0 max-w-[46ch] font-sans text-[14.5px] leading-[1.55] text-[var(--ink-secondary)]">
         {COMPANY.summary}
       </p>
     </div>
 
     <div class="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-      <p class="mono-tag m-0 text-[10px] font-medium text-[var(--accent-terracotta)]">
+      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
         Dirección técnica y sede
       </p>
-      <p class="mt-2 mb-0 font-sans text-[16px] font-medium leading-snug text-[var(--ink-primary)]">
+      <p class="font-editorial mt-2 mb-0 text-[17px] font-medium leading-snug text-[var(--ink-primary)]">
         {COMPANY.director}
       </p>
-      <p class="mt-1 mb-0 font-sans text-[13.5px] leading-[1.45] text-[var(--ink-secondary)]">
+      <p class="mt-1 mb-0 font-sans text-[13.5px] leading-[1.5] text-[var(--ink-secondary)]">
         {COMPANY.directorCredentials}
       </p>
-      <p class="mono-tag mt-2.5 mb-0 text-[10px] text-[var(--ink-muted)]">
+      <p class="editorial-label mt-2.5 mb-0 text-[10px] font-medium text-[var(--ink-muted)]">
         {COMPANY.address} · Cúcuta
       </p>
     </div>
 
     <div class="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-      <p class="mono-tag m-0 text-[10px] font-medium text-[var(--accent-amber)]">
+      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-amber)]">
         Proyectos ejecutados y supervisados
       </p>
       <dl class="mt-2.5 mb-0 grid grid-cols-2 gap-x-5 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
         {
           BROCHURE_METRICS.map((metric) => (
             <div class="min-w-0">
-              <dt class="font-sans text-[22px] font-medium leading-none tracking-[-0.01em] text-[var(--ink-primary)]">
+              <dt class="font-editorial text-[23px] font-medium leading-none tracking-[-0.01em] text-[var(--ink-primary)]">
                 {metric.value}
               </dt>
-              <dd class="m-0 mt-1 font-sans text-[12px] leading-[1.3] text-[var(--ink-muted)]">
+              <dd class="m-0 mt-1 font-sans text-[12px] leading-[1.35] text-[var(--ink-muted)]">
                 {metric.label}
               </dd>
             </div>
@@ -179,7 +181,7 @@ const initialFolio = HERO_FOLIOS[0];
   const locationEl = document.getElementById('hero-work-location');
   const refEl = document.getElementById('hero-work-ref');
   const entityEl = document.getElementById('hero-work-entity');
-  const valueEl = document.getElementById('hero-work-value');
+  const scopeEl = document.getElementById('hero-work-scope');
 
   function activateFolio(btn: HTMLButtonElement) {
     const id = btn.dataset.folioBtn;
@@ -200,7 +202,7 @@ const initialFolio = HERO_FOLIOS[0];
     if (locationEl) locationEl.textContent = btn.dataset.location ?? '';
     if (refEl) refEl.textContent = btn.dataset.ref ?? '';
     if (entityEl) entityEl.textContent = btn.dataset.entity ?? '';
-    if (valueEl) valueEl.textContent = btn.dataset.value ?? '';
+    if (scopeEl) scopeEl.textContent = btn.dataset.scope ?? '';
   }
 
   for (const btn of folioButtons) {

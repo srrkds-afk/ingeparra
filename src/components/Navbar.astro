@@ -16,7 +16,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
             <button
               type="button"
               data-open-directory={item.filter}
-              class="nav-link mono-tag cursor-pointer border-0 bg-transparent text-[11px] font-normal leading-none"
+              class="nav-link editorial-label cursor-pointer border-0 bg-transparent text-[11px] font-medium leading-none"
             >
               {item.label}
             </button>
@@ -29,7 +29,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
         id="mobile-menu-trigger"
         aria-haspopup="dialog"
         aria-controls="mobile-nav-dialog"
-        class="mono-tag inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-1 text-[11px] text-[var(--ink-primary)] lg:hidden"
+        class="editorial-label inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-1 text-[11px] font-medium text-[var(--ink-primary)] lg:hidden"
       >
         <svg
           width="15"
@@ -61,7 +61,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
         height="24"
         class="h-[24px] w-[24px] shrink-0 object-contain"
       />
-      <span class="font-sans text-[15px] font-medium uppercase tracking-[0.18em]">
+      <span class="font-editorial text-[16px] font-medium uppercase tracking-[0.2em]">
         {COMPANY.shortName}
       </span>
     </a>
@@ -157,7 +157,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
         <span class="kobu-badge-dot" aria-hidden="true"></span>
         <h2
           id="search-dialog-title"
-          class="mono-tag m-0 text-[11px] font-medium text-[var(--ink-primary)]"
+          class="editorial-label m-0 text-[11px] font-semibold text-[var(--ink-primary)]"
         >
           Archivo y portafolio · INGEPARRA S.A.S.
         </h2>
@@ -166,7 +166,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
         <button
           type="submit"
           aria-label="Cerrar buscador"
-          class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
+          class="editorial-label cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
         >
           ESC / Cerrar
         </button>
@@ -192,7 +192,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
                 type="button"
                 data-category-chip={cat}
                 aria-pressed={cat === 'Todos' ? 'true' : 'false'}
-                class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-muted)] transition-colors aria-pressed:border-[var(--border-strong)] aria-pressed:text-[var(--ink-primary)]"
+                class="editorial-label cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] font-medium text-[var(--ink-muted)] transition-colors aria-pressed:border-[var(--border-strong)] aria-pressed:text-[var(--ink-primary)]"
               >
                 {cat}
               </button>
@@ -211,12 +211,12 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
             class="border-b border-[var(--border-hairline)] py-3.5 last:border-b-0"
           >
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <span class="mono-tag text-[10px] text-[var(--accent-terracotta)]">
+              <span class="editorial-label text-[10px] font-semibold text-[var(--accent-terracotta)]">
                 {entry.category}
               </span>
-              <span class="mono-tag text-[10px] text-[var(--ink-muted)]">{entry.meta}</span>
+              <span class="editorial-label text-[10px] font-medium text-[var(--ink-muted)]">{entry.meta}</span>
             </div>
-            <h3 class="mt-1 mb-0.5 font-sans text-[17px] font-medium leading-snug text-[var(--ink-primary)]">
+            <h3 class="font-editorial mt-1 mb-0.5 text-[18px] font-medium leading-snug text-[var(--ink-primary)]">
               {entry.title}
             </h3>
             <p class="m-0 font-sans text-[14px] leading-snug text-[var(--ink-secondary)]">
@@ -228,7 +228,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
       <p
         id="directory-empty"
         hidden
-        class="mono-tag py-8 text-center text-[11px] text-[var(--ink-muted)]"
+        class="editorial-label py-8 text-center text-[11px] font-medium text-[var(--ink-muted)]"
       >
         Sin coincidencias en el brochure institucional.
       </p>
@@ -247,13 +247,13 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
     <div
       class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4"
     >
-      <span id="mobile-nav-title" class="mono-tag text-[11px] text-[var(--ink-primary)]">
+      <span id="mobile-nav-title" class="editorial-label text-[11px] font-semibold text-[var(--ink-primary)]">
         Navegación · INGEPARRA S.A.S.
       </span>
       <form method="dialog">
         <button
           type="submit"
-          class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-primary)]"
+          class="editorial-label cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] font-medium text-[var(--ink-primary)]"
         >
           Cerrar
         </button>
@@ -265,7 +265,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
           <button
             type="button"
             data-mobile-directory={item.filter}
-            class="mono-tag flex cursor-pointer items-center justify-between border-0 border-b border-[var(--border-hairline)] bg-transparent py-3.5 text-left text-[12px] text-[var(--ink-primary)] last:border-b-0"
+            class="editorial-label flex cursor-pointer items-center justify-between border-0 border-b border-[var(--border-hairline)] bg-transparent py-3.5 text-left text-[12px] font-medium text-[var(--ink-primary)] last:border-b-0"
           >
             <span>{item.label}</span>
             <span aria-hidden="true">↗</span>
@@ -274,10 +274,10 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
       }
     </nav>
     <div class="border-t border-[var(--border-hairline)] px-5 py-4">
-      <p class="mono-tag m-0 text-[10px] leading-relaxed text-[var(--ink-muted)]">
+      <p class="editorial-label m-0 text-[10px] font-medium leading-relaxed text-[var(--ink-muted)]">
         {COMPANY.address} · {COMPANY.city}
       </p>
-      <p class="mono-tag mt-1 mb-0 text-[10px] text-[var(--accent-petrol)]">
+      <p class="editorial-label mt-1 mb-0 text-[10px] font-medium text-[var(--accent-petrol)]">
         {COMPANY.email}
       </p>
     </div>

@@ -6,7 +6,7 @@ export interface HeroFolio {
   location: string;
   contractRef: string;
   entity: string;
-  valueSmmlv: string;
+  scopeLabel: string;
   image: string;
   width: number;
   height: number;
@@ -46,12 +46,12 @@ export const HERO_FOLIOS: HeroFolio[] = [
   {
     id: 'coliseo-colmenares',
     index: '01',
-    badge: 'DESTACADO · INTERVENTORÍA',
+    badge: 'Destacado · Interventoría',
     workTitle: 'Adecuación del Coliseo Eustorgio Colmenares',
     location: 'San José de Cúcuta, Norte de Santander',
     contractRef: 'RUP 006 · Contrato 1686 de 2010',
     entity: 'Gobernación de Norte de Santander',
-    valueSmmlv: '458,89 SMMLV',
+    scopeLabel: 'Infraestructura deportiva',
     image: '/images/hero-coliseo-colmenares.webp',
     width: 912,
     height: 774,
@@ -60,12 +60,12 @@ export const HERO_FOLIOS: HeroFolio[] = [
   {
     id: 'parque-claret',
     index: '02',
-    badge: 'DESTACADO · ESPACIO PÚBLICO',
+    badge: 'Destacado · Espacio Público',
     workTitle: 'Parque Principal del Barrio Claret',
     location: 'San José de Cúcuta, Norte de Santander',
     contractRef: 'RUP 069 · Contrato 1393 de 2018',
     entity: 'Gobernación de Norte de Santander',
-    valueSmmlv: '125,59 SMMLV',
+    scopeLabel: 'Espacio público urbano',
     image: '/images/hero-parque-claret.webp',
     width: 1080,
     height: 845,
@@ -74,12 +74,12 @@ export const HERO_FOLIOS: HeroFolio[] = [
   {
     id: 'pista-centenario',
     index: '03',
-    badge: 'DESTACADO · DEPORTIVO',
+    badge: 'Destacado · Deportivo',
     workTitle: 'II Etapa Estadio de Atletismo Centenario',
     location: 'Barrio Cúcuta 75 · San José de Cúcuta',
     contractRef: 'RUP 007 · Contrato 1688 de 2011',
     entity: 'Gobernación de Norte de Santander',
-    valueSmmlv: '735,21 SMMLV',
+    scopeLabel: 'Escenario de atletismo',
     image: '/images/hero-pista-centenario.webp',
     width: 900,
     height: 673,
@@ -109,19 +109,19 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     category: 'Interventoría',
     title: 'Adecuación del Coliseo Eustorgio Colmenares',
     detail: 'Interventoría técnica, administrativa y financiera · Gobernación Norte de Santander.',
-    meta: 'RUP 006 · 458,89 SMMLV',
+    meta: 'RUP 006 · Cúcuta',
   },
   {
     category: 'Interventoría',
     title: 'II Etapa Estadio de Atletismo Centenario',
     detail: 'Interventoría técnica, administrativa y financiera · Barrio Cúcuta 75.',
-    meta: 'RUP 007 · 735,21 SMMLV',
+    meta: 'RUP 007 · Cúcuta',
   },
   {
     category: 'Interventoría',
     title: 'Parque Principal del Barrio Claret',
     detail: 'Interventoría para adecuación y remodelación del parque principal en Cúcuta.',
-    meta: 'RUP 069 · 125,59 SMMLV',
+    meta: 'RUP 069 · Cúcuta',
   },
   {
     category: 'Obras',
@@ -163,13 +163,13 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     category: 'Experiencia RUP',
     title: 'Estación de Policía Trigal del Norte',
     detail: 'Interventoría técnica, administrativa y financiera · Alcaldía de San José de Cúcuta.',
-    meta: 'RUP 066 · 613,28 SMMLV',
+    meta: 'RUP 066 · Cúcuta',
   },
   {
     category: 'Experiencia RUP',
     title: '4 Proyectos de Infraestructura Escolar (Villa del Rosario, Los Patios, Ocaña)',
     detail: 'Interventoría técnica, administrativa y financiera para Gobernación Norte de Santander.',
-    meta: 'RUP 004 · 765,44 SMMLV',
+    meta: 'RUP 004 · Norte de Santander',
   },
   {
     category: 'Experiencia RUP',
