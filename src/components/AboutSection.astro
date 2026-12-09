@@ -1,214 +1,212 @@
 ---
-import { COMPANY, COMPANY_VALUES, SPECIALTY_AREAS } from '../data/ingeparra';
+import { COMPANY, COMPANY_VALUES } from '../data/ingeparra';
+
+const FIELD_PHOTOS = [
+  {
+    src: '/images/nosotros-losa-concreto.webp',
+    width: 658,
+    height: 493,
+    alt: 'Equipo de obra de INGEPARRA S.A.S. realizando fundición de losa estructural con bomba de concreto',
+    caption: 'Fundición estructural y control técnico en sitio',
+  },
+  {
+    src: '/images/nosotros-equipo-obra.webp',
+    width: 640,
+    height: 393,
+    alt: 'Personal técnico, ingenieros y cuadrilla de obra de INGEPARRA S.A.S. en frente de trabajo',
+    caption: 'Equipo profesional y cuadrilla propia en terreno',
+  },
+  {
+    src: '/images/nosotros-estructura-obra.webp',
+    width: 769,
+    height: 780,
+    alt: 'Armado de acero de refuerzo, formaleta y redes en placa estructural ejecutada por INGEPARRA S.A.S.',
+    caption: 'Armado estructural e instalaciones llave en mano',
+  },
+] as const;
 ---
 
 <section
   id="nosotros"
   aria-labelledby="nosotros-heading"
-  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(32px,4vw,52px)] pb-[clamp(56px,7vw,96px)]"
+  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(36px,4.5vw,60px)] pb-[clamp(64px,8vw,108px)]"
 >
-  <!-- Editorial Page Intro -->
-  <div class="reveal-stagger grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+  <!-- Band 1: Clean Editorial Page Header (Zero Duplication with Inicio) -->
+  <div class="reveal-stagger grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
     <div class="lg:col-span-7">
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
-        Nosotros · Firma privada de ingeniería y construcción
+        Nosotros · Propósito y cultura de obra
       </p>
       <h1
         id="nosotros-heading"
-        class="font-editorial mt-3 mb-0 text-[clamp(2rem,3.1vw,2.85rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
+        class="font-editorial mt-3 mb-0 text-[clamp(2.1rem,3.4vw,3.1rem)] font-normal leading-[1.1] tracking-[-0.012em] text-[var(--ink-primary)]"
       >
-        Ingeniería hecha en campo, con equipo propio y respaldo real
+        El equipo y los principios detrás de cada obra
       </h1>
     </div>
     <div class="lg:col-span-5">
-      <p class="m-0 max-w-[52ch] font-sans text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
-        {COMPANY.introLead}
-      </p>
-      <p class="mt-3 mb-0 max-w-[52ch] font-sans text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
-        {COMPANY.introSupport}
+      <p class="m-0 max-w-[50ch] font-sans text-[15.5px] leading-[1.66] text-[var(--ink-secondary)]">
+        Más que estructuras de concreto y acero, construimos confianza duradera. Nuestro trabajo
+        nace de un equipo presente en cada frente de obra que responde con criterio, seguridad y
+        transparencia.
       </p>
     </div>
   </div>
 
-  <!-- Asymmetric Field Photography + Institutional Philosophy (Kobu Editorial Split) -->
-  <div class="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-    <!-- Left Column: Authentic Field Presence Photography -->
-    <div class="flex flex-col gap-5 lg:col-span-7">
-      <figure class="m-0">
-        <div class="overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-          <img
-            src="/images/nosotros-losa-concreto.webp"
-            alt="Equipo de obra de INGEPARRA S.A.S. realizando fundición de losa estructural con bomba de concreto"
-            width="658"
-            height="493"
-            fetchpriority="high"
-            decoding="async"
-            class="block aspect-[16/10] w-full object-cover object-center"
-          />
+  <!-- Band 2: Structured Architectural Grid — Prominent Mission + Vision & Quality -->
+  <div
+    class="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:grid-cols-12"
+  >
+    <!-- Featured Mission Block (Larger, Anchored Typography) -->
+    <article
+      class="flex flex-col justify-between p-[clamp(28px,4vw,56px)] lg:col-span-7"
+      aria-labelledby="mision-heading"
+    >
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="inline-block h-[2.5px] w-10 bg-[#feb801]" aria-hidden="true"></span>
+          <h2
+            id="mision-heading"
+            class="editorial-label m-0 text-[11px] font-semibold text-[var(--accent-petrol)]"
+          >
+            Nuestra misión
+          </h2>
         </div>
-        <figcaption class="editorial-label mt-2.5 text-[10.5px] font-medium text-[var(--ink-muted)]">
-          Ejecución directa en obra · Fundición estructural y control técnico de calidad
-        </figcaption>
-      </figure>
 
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <figure class="m-0">
-          <div class="overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-            <img
-              src="/images/nosotros-equipo-obra.webp"
-              alt="Personal técnico, ingenieros y cuadrilla de obra de INGEPARRA S.A.S. en frente de trabajo"
-              width="640"
-              height="393"
-              loading="lazy"
-              decoding="async"
-              class="block aspect-[4/3] w-full object-cover object-center"
-            />
-          </div>
-          <figcaption class="editorial-label mt-2 text-[10px] font-medium text-[var(--ink-muted)]">
-            Equipo profesional en terreno · Norte de Santander
-          </figcaption>
-        </figure>
-
-        <figure class="m-0">
-          <div class="overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-            <img
-              src="/images/nosotros-estructura-obra.webp"
-              alt="Armado de acero de refuerzo, formaleta y redes en placa estructural ejecutada por INGEPARRA S.A.S."
-              width="769"
-              height="780"
-              loading="lazy"
-              decoding="async"
-              class="block aspect-[4/3] w-full object-cover object-center"
-            />
-          </div>
-          <figcaption class="editorial-label mt-2 text-[10px] font-medium text-[var(--ink-muted)]">
-            Infraestructura civil, eléctrica y mecánica llave en mano
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- Right Column: Hairline Editorial Monograph (Misión, Visión, Propuesta, Calidad) -->
-    <div class="flex flex-col justify-between lg:col-span-5">
-      <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-        <article class="py-5 first:pt-5">
-          <h3 class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
-            Misión
-          </h3>
-          <p class="mt-2.5 mb-0 font-sans text-[14.5px] leading-[1.6] text-[var(--ink-secondary)]">
-            {COMPANY.mission}
-          </p>
-        </article>
-
-        <article class="py-5">
-          <h3 class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
-            Visión · Industria 4.0 y SST
-          </h3>
-          <p class="mt-2.5 mb-0 font-sans text-[14.5px] leading-[1.6] text-[var(--ink-secondary)]">
-            {COMPANY.vision}
-          </p>
-        </article>
-
-        <article class="py-5">
-          <h3 class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-amber)]">
-            Propuesta de valor
-          </h3>
-          <p class="mt-2.5 mb-0 font-sans text-[14.5px] leading-[1.6] text-[var(--ink-secondary)]">
-            {COMPANY.valueProposition}
-          </p>
-        </article>
-
-        <article class="py-5">
-          <h3 class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--ink-primary)]">
-            Política de calidad
-          </h3>
-          <p class="mt-2.5 mb-0 font-sans text-[14.5px] leading-[1.6] text-[var(--ink-secondary)]">
-            {COMPANY.qualityPolicy}
-          </p>
-        </article>
-      </div>
-
-      <!-- Technical Leadership Anchor -->
-      <div class="mt-6 pt-1">
-        <p class="editorial-label m-0 text-[10px] font-semibold text-[var(--ink-muted)]">
-          Representación legal y dirección técnica
-        </p>
-        <p class="font-editorial mt-1.5 mb-0 text-[20px] font-medium leading-snug text-[var(--ink-primary)]">
-          {COMPANY.director}
-        </p>
-        <p class="mt-1 mb-0 font-sans text-[13.5px] leading-[1.5] text-[var(--ink-secondary)]">
-          {COMPANY.directorCredentials}
+        <p
+          class="font-editorial mt-6 mb-0 max-w-[34ch] text-[clamp(1.45rem,2.25vw,2rem)] font-normal leading-[1.36] tracking-[-0.008em] text-[var(--ink-primary)]"
+        >
+          {COMPANY.mission}
         </p>
       </div>
+
+      <p class="mt-8 mb-0 max-w-[56ch] border-t border-[var(--border-hairline)] pt-5 font-sans text-[14.5px] leading-[1.64] text-[var(--ink-muted)]">
+        {COMPANY.valueProposition}
+      </p>
+    </article>
+
+    <!-- Right Stacked Column: Vision + Quality Policy -->
+    <div
+      class="flex flex-col divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] lg:col-span-5 lg:border-t-0 lg:border-l"
+    >
+      <article class="flex-1 p-[clamp(26px,3.4vw,42px)]" aria-labelledby="vision-heading">
+        <h2
+          id="vision-heading"
+          class="editorial-label m-0 text-[11px] font-semibold text-[var(--accent-terracotta)]"
+        >
+          Visión · Industria 4.0 y SST
+        </h2>
+        <p class="mt-3.5 mb-0 font-sans text-[15px] leading-[1.66] text-[var(--ink-secondary)]">
+          {COMPANY.vision}
+        </p>
+      </article>
+
+      <article class="flex-1 p-[clamp(26px,3.4vw,42px)]" aria-labelledby="calidad-heading">
+        <h2
+          id="calidad-heading"
+          class="editorial-label m-0 text-[11px] font-semibold text-[var(--accent-amber)]"
+        >
+          Política de calidad
+        </h2>
+        <p class="mt-3.5 mb-0 font-sans text-[15px] leading-[1.66] text-[var(--ink-secondary)]">
+          {COMPANY.qualityPolicy}
+        </p>
+      </article>
     </div>
   </div>
 
-  <!-- Three Core Engineering Capabilities (Hairline Columns, Zero Cards) -->
-  <div class="mt-[clamp(44px,5.5vw,72px)] border-t border-[var(--border-hairline)] pt-8">
+  <!-- Band 3: Balanced 3-Column Field Photography Triptych (Passe-Partout Frames) -->
+  <div class="mt-[clamp(48px,6vw,76px)]">
     <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
-        Capacidad operativa
+        Presencia real en terreno
       </p>
       <p class="editorial-label m-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
-        Departamento propio de ingeniería, diseño y obra
+        Ejecución directa · Norte de Santander
       </p>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+    <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
       {
-        SPECIALTY_AREAS.map((area) => (
-          <article class="border-t border-[var(--border-hairline)] pt-5">
-            <span class="editorial-label block text-[10px] font-medium text-[var(--ink-muted)]">
-              {area.countLabel}
-            </span>
-            <h3 class="font-editorial mt-3 mb-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
-              {area.title}
-            </h3>
-            <p class="mt-2.5 mb-0 font-sans text-[14px] leading-[1.58] text-[var(--ink-secondary)]">
-              {area.description}
+        FIELD_PHOTOS.map((photo, idx) => (
+          <figure class="project-card group relative m-0 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 transition-colors duration-300 hover:border-[var(--border-strong)] sm:p-3.5">
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#feb801] transition-transform duration-300 group-hover:scale-x-100"
+            />
+            <div class="overflow-hidden border border-[var(--border-hairline)] bg-[#04222d]">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                loading={idx === 0 ? undefined : 'lazy'}
+                decoding="async"
+                class="project-photo aspect-[4/3] w-full object-cover object-center"
+              />
+            </div>
+            <figcaption class="editorial-label mt-3 text-[10px] font-medium text-[var(--ink-muted)]">
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Band 4: Five Institutional Values in a Balanced 3 + 2 Hairline Grid -->
+  <div class="mt-[clamp(52px,6.5vw,84px)]">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
+          Principios que nos guían
+        </p>
+        <h2 class="font-editorial mt-2.5 mb-0 text-[clamp(1.75rem,2.6vw,2.35rem)] font-normal leading-[1.16] text-[var(--ink-primary)]">
+          Cinco valores que se reflejan en cada entrega
+        </h2>
+      </div>
+
+      <a
+        href="/experiencias"
+        class="group inline-flex shrink-0 items-baseline gap-2.5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)]"
+      >
+        <span class="font-editorial text-[20px] font-normal">
+          Ver obras en Experiencias
+        </span>
+        <span
+          aria-hidden="true"
+          class="font-editorial text-[20px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        >
+          ↗
+        </span>
+      </a>
+    </div>
+
+    <div
+      class="mt-7 grid grid-cols-1 gap-px border border-[var(--border-hairline)] bg-[var(--border-hairline)] sm:grid-cols-2 lg:grid-cols-6"
+    >
+      {
+        COMPANY_VALUES.map((val, idx) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between bg-[var(--bg-surface)] p-[clamp(24px,3vw,36px)]',
+              idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
+              idx === 4 && 'sm:col-span-2 lg:col-span-3',
+            ]}
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="kobu-badge-dot" aria-hidden="true" />
+              <h3 class="font-editorial m-0 text-[21px] font-medium leading-snug text-[var(--ink-primary)]">
+                {val.title}
+              </h3>
+            </div>
+            <p class="mt-3.5 mb-0 font-sans text-[14.5px] leading-[1.64] text-[var(--ink-secondary)]">
+              {val.description}
             </p>
           </article>
         ))
       }
     </div>
-  </div>
-
-  <!-- Five Institutional Values (Compact Architectural Hairline Index) -->
-  <div class="mt-[clamp(44px,5.5vw,68px)] border-t border-[var(--border-hairline)] pt-8">
-    <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
-      Principios de trabajo · Nuestros valores
-    </p>
-    <ol class="m-0 mt-5 list-none divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)] p-0">
-      {
-        COMPANY_VALUES.map((val) => (
-          <li class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[240px_1fr] md:items-baseline md:gap-8">
-            <h3 class="font-editorial m-0 text-[18px] font-medium leading-snug text-[var(--ink-primary)]">
-              {val.title}
-            </h3>
-            <p class="m-0 font-sans text-[14px] leading-[1.55] text-[var(--ink-secondary)]">
-              {val.description}
-            </p>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-
-  <!-- Quiet Editorial Link to Experiencias -->
-  <div class="mt-10 flex justify-end">
-    <a
-      href="/experiencias"
-      class="group inline-flex items-baseline gap-2.5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)]"
-    >
-      <span class="font-editorial text-[21px] font-normal">
-        Ver proyectos y experiencias realizadas
-      </span>
-      <span
-        aria-hidden="true"
-        class="font-editorial text-[21px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      >
-        ↗
-      </span>
-    </a>
   </div>
 </section>
