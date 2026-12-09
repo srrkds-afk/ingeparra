@@ -109,11 +109,11 @@ export const COMPANY = {
   city: 'San José de Cúcuta, Norte de Santander',
   email: 'ing.interpar@hotmail.com',
   summary:
-    'Somos una firma privada de ingeniería civil que acompaña proyectos de obra, diseño e interventoría en Norte de Santander, uniendo criterio técnico con trato cercano y resultados reales.',
+    'Somos una firma privada enfocada principalmente en la interventoría técnica, administrativa y financiera de obras civiles, complementada con asesoría, consultoría, diseño y construcción en Norte de Santander.',
   introLead:
-    'Nacimos en 2018 en San José de Cúcuta sobre más de veinte años de experiencia directa en terreno, con una idea sencilla: construir bien se nota en cada detalle y perdura en el tiempo.',
+    'Nacimos en 2018 en San José de Cúcuta sobre más de veinte años de experiencia directa en interventoría y seguimiento de obra, con una convicción clara: vigilar bien cada detalle protege la inversión y garantiza resultados que perduran.',
   introSupport:
-    'Desde el primer boceto, los estudios y los permisos hasta el día de la entrega, trabajamos al lado de cada cliente para que su inversión se convierta en un espacio sólido, funcional y bien ejecutado.',
+    'Desde la revisión de estudios y presupuestos hasta el control diario en campo y el recibo final de obra, trabajamos al lado de cada cliente para que su proyecto se ejecute con calidad, cumplimiento y total transparencia.',
   mission:
     'Brindar valor agregado a los requerimientos y necesidades de nuestros clientes en el sector privado y público mediante servicios de ingeniería, construcción, interventoría, diseño, operación y gerencia de proyectos de infraestructura civil, industrial y energética.',
   vision:
@@ -173,31 +173,31 @@ export const HOME_KPIS: HomeKpi[] = [
   { value: '2018', label: 'Constituidos en Cúcuta' },
 ];
 
-// Pilares editoriales de portada (diseño inspirado en 3 columnas numeradas, copy propio de INGEPARRA)
+// Pilares editoriales de portada (enfoque principal en interventoría, copy propio de INGEPARRA)
 export const HOME_PILLARS: HomePillar[] = [
   {
     index: '01',
-    title: 'Obras que perduran',
-    subtitle: 'Construcción llave en mano',
+    title: 'Interventoría en terreno',
+    subtitle: 'Control técnico, administrativo y financiero',
     description:
-      'Damos forma a viviendas campestres, sedes administrativas, aulas y escenarios comunitarios. Coordinamos cada material, frente de trabajo y acabado para entregar espacios listos para vivirse.',
-    icon: 'build',
-  },
-  {
-    index: '02',
-    title: 'Mirada experta en obra',
-    subtitle: 'Interventoría y acompañamiento',
-    description:
-      'Cuidamos cada proyecto como si fuera propio. Acompañamos la ejecución directamente en terreno para proteger la calidad, los tiempos y la inversión, anticipando decisiones con criterio independiente.',
+      'Es el corazón de nuestro trabajo. Acompañamos la ejecución día a día en obra para verificar materiales, cronogramas, presupuestos y normas, protegiendo la calidad y la inversión de cada cliente.',
     icon: 'field',
   },
   {
-    index: '03',
-    title: 'Diseño con propósito',
-    subtitle: 'Estudios, planos y consultoría',
+    index: '02',
+    title: 'Asesoría y consultoría',
+    subtitle: 'Estudios, revisión y acompañamiento',
     description:
-      'Todo buen proyecto empieza antes de la primera excavación. Estructuramos diseños arquitectónicos, ingeniería básica, presupuestos y permisos para que construir sea un proceso claro y sin sobresaltos.',
+      'Antes de iniciar cualquier frente de trabajo, revisamos diseños, ingeniería básica, permisos y presupuestos para anticipar riesgos y asegurar que el proyecto arranque sobre bases firmes.',
     icon: 'design',
+  },
+  {
+    index: '03',
+    title: 'Construcción y adecuación',
+    subtitle: 'Ejecución con estándar de interventoría',
+    description:
+      'Aplicamos el mismo rigor con el que supervisamos a las obras que ejecutamos: edificaciones, escenarios, adecuaciones y proyectos llave en mano entregados con orden y cumplimiento.',
+    icon: 'build',
   },
 ];
 
@@ -205,21 +205,21 @@ export const HOME_PILLARS: HomePillar[] = [
 export const HOME_APPROACH_STEPS: HomeApproachStep[] = [
   {
     index: '01',
-    title: 'Escuchamos y proyectamos',
+    title: 'Revisamos y planeamos',
     description:
-      'Entendemos tu necesidad, recorremos el terreno y convertimos la idea en planos claros, viables y respaldados por la normativa.',
+      'Analizamos planos, especificaciones, presupuestos y permisos desde el inicio para detectar riesgos a tiempo y fijar reglas claras en obra.',
   },
   {
     index: '02',
-    title: 'Construimos con presencia real',
+    title: 'Supervisamos con presencia real',
     description:
-      'Estamos en la obra todos los días, cuidando el orden, la seguridad del equipo y la calidad de cada metro ejecutado.',
+      'Hacemos seguimiento constante en terreno, verificando materiales, avances, seguridad del equipo y cumplimiento técnico en cada frente.',
   },
   {
     index: '03',
-    title: 'Entregamos con respaldo',
+    title: 'Recibimos y entregamos con respaldo',
     description:
-      'Cerramos cada etapa con transparencia y cercanía, dejando obras funcionales que responden con hechos.',
+      'Cerramos cada etapa con informes claros y transparencia total, asegurando obras bien ejecutadas que responden por su inversión.',
   },
 ];
 
