@@ -1,0 +1,429 @@
+---
+import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
+---
+
+<header
+  class="sticky top-0 z-40 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+>
+  <div
+    class="mx-auto grid h-[56px] w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[clamp(16px,2.5vw,36px)]"
+  >
+    <!-- Left: Monospace Editorial Navigation (Desktop) / Menu Trigger (Mobile) -->
+    <div class="flex items-center">
+      <nav aria-label="Navegación principal" class="hidden items-center gap-6 lg:flex">
+        {
+          NAV_ITEMS.map((item) => (
+            <button
+              type="button"
+              data-open-directory={item.filter}
+              class="nav-link mono-tag cursor-pointer border-0 bg-transparent text-[11px] font-normal leading-none"
+            >
+              {item.label}
+            </button>
+          ))
+        }
+      </nav>
+
+      <button
+        type="button"
+        id="mobile-menu-trigger"
+        aria-haspopup="dialog"
+        aria-controls="mobile-nav-dialog"
+        class="mono-tag inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-1 text-[11px] text-[var(--ink-primary)] lg:hidden"
+      >
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          class="stroke-current"
+        >
+          <line x1="1.5" y1="4.5" x2="14.5" y2="4.5" stroke-width="1.25" />
+          <line x1="1.5" y1="8" x2="14.5" y2="8" stroke-width="1.25" />
+          <line x1="1.5" y1="11.5" x2="14.5" y2="11.5" stroke-width="1.25" />
+        </svg>
+        <span>Menú</span>
+      </button>
+    </div>
+
+    <!-- Center: Official Emblem + Brand Wordmark -->
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline transition-opacity duration-150 hover:opacity-80"
+      aria-label={`${COMPANY.legalName} — Inicio`}
+    >
+      <img
+        src="/images/logo-ingeparra.webp"
+        alt=""
+        aria-hidden="true"
+        width="24"
+        height="24"
+        class="h-[24px] w-[24px] shrink-0 object-contain"
+      />
+      <span class="font-sans text-[15px] font-medium uppercase tracking-[0.18em]">
+        {COMPANY.shortName}
+      </span>
+    </a>
+
+    <!-- Right: Theme Toggle + Directory Search (Kobu Utility Pair) -->
+    <div class="flex items-center justify-end gap-4">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-petrol)]"
+      >
+        <span class="theme-icon-to-dark items-center justify-center">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <span class="sr-only">Cambiar a tema oscuro</span>
+        </span>
+        <span class="theme-icon-to-light items-center justify-center">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span class="sr-only">Cambiar a tema claro</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="search-trigger"
+        aria-haspopup="dialog"
+        aria-controls="search-dialog"
+        aria-label="Buscar obras, interventorías y experiencia RUP"
+        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-petrol)]"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7.5" />
+          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Native Light-Dismiss Directory / Search Dialog -->
+<dialog
+  id="search-dialog"
+  closedby="any"
+  aria-labelledby="search-dialog-title"
+  class="editorial-dialog"
+>
+  <div class="flex max-h-[min(82dvh,660px)] flex-col">
+    <div
+      class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4"
+    >
+      <div class="flex items-center gap-3">
+        <span class="kobu-badge-dot" aria-hidden="true"></span>
+        <h2
+          id="search-dialog-title"
+          class="mono-tag m-0 text-[11px] font-medium text-[var(--ink-primary)]"
+        >
+          Archivo y portafolio · INGEPARRA S.A.S.
+        </h2>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          aria-label="Cerrar buscador"
+          class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
+        >
+          ESC / Cerrar
+        </button>
+      </form>
+    </div>
+
+    <div class="border-b border-[var(--border-hairline)] px-5 py-3.5">
+      <label for="directory-search-input" class="sr-only">
+        Filtrar obras, servicios o contratos RUP
+      </label>
+      <input
+        id="directory-search-input"
+        type="search"
+        placeholder="Buscar por obra, municipio, contrato RUP o servicio..."
+        autocomplete="off"
+        class="w-full border-0 bg-transparent font-sans text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+      />
+      <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+        {
+          ['Todos', 'Obras', 'Interventoría', 'Servicios', 'Experiencia RUP', 'Nosotros'].map(
+            (cat) => (
+              <button
+                type="button"
+                data-category-chip={cat}
+                aria-pressed={cat === 'Todos' ? 'true' : 'false'}
+                class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-muted)] transition-colors aria-pressed:border-[var(--border-strong)] aria-pressed:text-[var(--ink-primary)]"
+              >
+                {cat}
+              </button>
+            ),
+          )
+        }
+      </div>
+    </div>
+
+    <div class="overflow-y-auto px-5 py-2" id="directory-results">
+      {
+        DIRECTORY_ITEMS.map((entry) => (
+          <article
+            data-entry-category={entry.category}
+            data-entry-search={`${entry.category} ${entry.title} ${entry.detail} ${entry.meta}`.toLowerCase()}
+            class="border-b border-[var(--border-hairline)] py-3.5 last:border-b-0"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="mono-tag text-[10px] text-[var(--accent-terracotta)]">
+                {entry.category}
+              </span>
+              <span class="mono-tag text-[10px] text-[var(--ink-muted)]">{entry.meta}</span>
+            </div>
+            <h3 class="mt-1 mb-0.5 font-sans text-[17px] font-medium leading-snug text-[var(--ink-primary)]">
+              {entry.title}
+            </h3>
+            <p class="m-0 font-sans text-[14px] leading-snug text-[var(--ink-secondary)]">
+              {entry.detail}
+            </p>
+          </article>
+        ))
+      }
+      <p
+        id="directory-empty"
+        hidden
+        class="mono-tag py-8 text-center text-[11px] text-[var(--ink-muted)]"
+      >
+        Sin coincidencias en el brochure institucional.
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Native Light-Dismiss Mobile Navigation Dialog -->
+<dialog
+  id="mobile-nav-dialog"
+  closedby="any"
+  aria-labelledby="mobile-nav-title"
+  class="editorial-dialog"
+>
+  <div class="flex flex-col">
+    <div
+      class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4"
+    >
+      <span id="mobile-nav-title" class="mono-tag text-[11px] text-[var(--ink-primary)]">
+        Navegación · INGEPARRA S.A.S.
+      </span>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="mono-tag cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] text-[var(--ink-primary)]"
+        >
+          Cerrar
+        </button>
+      </form>
+    </div>
+    <nav aria-label="Navegación móvil" class="flex flex-col px-5 py-3">
+      {
+        NAV_ITEMS.map((item) => (
+          <button
+            type="button"
+            data-mobile-directory={item.filter}
+            class="mono-tag flex cursor-pointer items-center justify-between border-0 border-b border-[var(--border-hairline)] bg-transparent py-3.5 text-left text-[12px] text-[var(--ink-primary)] last:border-b-0"
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        ))
+      }
+    </nav>
+    <div class="border-t border-[var(--border-hairline)] px-5 py-4">
+      <p class="mono-tag m-0 text-[10px] leading-relaxed text-[var(--ink-muted)]">
+        {COMPANY.address} · {COMPANY.city}
+      </p>
+      <p class="mono-tag mt-1 mb-0 text-[10px] text-[var(--accent-petrol)]">
+        {COMPANY.email}
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const STORAGE_KEY = 'color-scheme';
+  const metaScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const themeBtn = document.getElementById('theme-toggle');
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function getStoredScheme(): 'light' | 'dark' | null {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applySchemeMeta(scheme: 'light' | 'dark' | null) {
+    if (metaScheme) {
+      metaScheme.content = scheme ?? 'light dark';
+    }
+  }
+
+  // Two-state toggle per modern-web-guidance dark-mode-toggle:
+  // Target = opposite of currently rendered scheme. If target matches OS preference, remove stored override.
+  themeBtn?.addEventListener('click', () => {
+    const stored = getStoredScheme();
+    const systemScheme: 'light' | 'dark' = darkMedia.matches ? 'dark' : 'light';
+    const currentRendered = stored ?? systemScheme;
+    const target: 'light' | 'dark' = currentRendered === 'dark' ? 'light' : 'dark';
+
+    if (target === systemScheme) {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      applySchemeMeta(null);
+    } else {
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch {}
+      applySchemeMeta(target);
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      applySchemeMeta(getStoredScheme());
+    }
+  });
+
+  // React to system theme changes only for listeners that read matchMedia; never strip stored override
+  darkMedia.addEventListener('change', () => {
+    applySchemeMeta(getStoredScheme());
+  });
+
+  // Safari fallback for <dialog closedby="any">
+  function enableLightDismissFallback(dialog: HTMLDialogElement | null) {
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    });
+  }
+
+  const searchDialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const mobileDialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
+  const searchTrigger = document.getElementById('search-trigger');
+  const mobileTrigger = document.getElementById('mobile-menu-trigger');
+  const searchInput = document.getElementById('directory-search-input') as HTMLInputElement | null;
+  const emptyState = document.getElementById('directory-empty');
+  const categoryChips = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-category-chip]'),
+  );
+  const entryNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-entry-category]'));
+
+  enableLightDismissFallback(searchDialog);
+  enableLightDismissFallback(mobileDialog);
+
+  let activeCategory = 'Todos';
+
+  function filterDirectory() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const node of entryNodes) {
+      const cat = node.dataset.entryCategory ?? '';
+      const haystack = node.dataset.entrySearch ?? '';
+      const matchCat = activeCategory === 'Todos' || cat === activeCategory;
+      const matchQuery = !query || haystack.includes(query);
+      const show = matchCat && matchQuery;
+      node.hidden = !show;
+      if (show) visibleCount++;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  function setCategory(cat: string) {
+    activeCategory = cat;
+    for (const chip of categoryChips) {
+      chip.setAttribute('aria-pressed', chip.dataset.categoryChip === cat ? 'true' : 'false');
+    }
+    filterDirectory();
+  }
+
+  function openDirectory(category = 'Todos') {
+    setCategory(category);
+    if (searchInput) searchInput.value = '';
+    filterDirectory();
+    searchDialog?.showModal();
+    searchInput?.focus();
+  }
+
+  searchTrigger?.addEventListener('click', () => openDirectory('Todos'));
+  mobileTrigger?.addEventListener('click', () => mobileDialog?.showModal());
+  searchInput?.addEventListener('input', filterDirectory);
+
+  for (const chip of categoryChips) {
+    chip.addEventListener('click', () => {
+      setCategory(chip.dataset.categoryChip ?? 'Todos');
+    });
+  }
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-open-directory]')) {
+    btn.addEventListener('click', () => {
+      openDirectory(btn.dataset.openDirectory ?? 'Todos');
+    });
+  }
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-mobile-directory]')) {
+    btn.addEventListener('click', () => {
+      const targetCat = btn.dataset.mobileDirectory ?? 'Todos';
+      mobileDialog?.close();
+      openDirectory(targetCat);
+    });
+  }
+</script>
