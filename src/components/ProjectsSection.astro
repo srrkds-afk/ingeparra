@@ -5,47 +5,18 @@ import {
   PROJECT_DISCIPLINES,
 } from '../data/ingeparra';
 
-interface GalleryPhoto {
-  id: string;
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  discipline: string;
-  alignTop?: boolean;
-  countsAsProject: boolean;
-}
+// 12 fotografías únicas (1 por proyecto, sin repeticiones) para una retícula simétrica 3x4 en escritorio y 2x6 en tablet
+const GALLERY_PHOTOS = FEATURED_PROJECTS.slice(0, 12).map((project) => ({
+  id: project.id,
+  src: project.image,
+  width: project.width,
+  height: project.height,
+  alt: project.alt,
+  discipline: project.discipline,
+  alignTop: project.id === 'proyectos-municipales',
+}));
 
-const GALLERY_PHOTOS: GalleryPhoto[] = FEATURED_PROJECTS.flatMap((project) => {
-  const items: GalleryPhoto[] = [
-    {
-      id: project.id,
-      src: project.image,
-      width: project.width,
-      height: project.height,
-      alt: project.alt,
-      discipline: project.discipline,
-      alignTop: project.id === 'proyectos-municipales',
-      countsAsProject: true,
-    },
-  ];
-
-  if (project.secondaryImage) {
-    items.push({
-      id: `${project.id}-diseno`,
-      src: project.secondaryImage.src,
-      width: project.secondaryImage.width,
-      height: project.secondaryImage.height,
-      alt: project.secondaryImage.alt,
-      discipline: project.discipline,
-      countsAsProject: false,
-    });
-  }
-
-  return items;
-});
-
-const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.length;
+const totalProjectsCount = GALLERY_PHOTOS.length + EXECUTED_PROJECTS_LEDGER.length;
 ---
 
 <section
@@ -108,32 +79,40 @@ const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.l
     </p>
   </div>
 
-  <!-- Part 1: Uniform Proportional Photo-Only Gallery (All Photos Same 4:3 Size, Zero Titles) -->
+  <!-- Part 1: Symmetric 3x4 Architectural Passe-Partout Photo Gallery (12 Unique Works, Photo-Only) -->
   <div
     id="projects-gallery"
-    class="mt-[clamp(32px,4vw,48px)] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+    class="mt-[clamp(32px,4vw,48px)] grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
   >
     {
       GALLERY_PHOTOS.map((photo, idx) => (
         <figure
           data-filterable
-          data-project-item={photo.countsAsProject ? 'true' : undefined}
+          data-project-item="true"
           data-discipline={photo.discipline}
-          class="project-card m-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+          class="project-card group relative m-0 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 transition-colors duration-300 hover:border-[var(--border-strong)] sm:p-3.5"
         >
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            fetchpriority={idx < 3 ? 'high' : undefined}
-            loading={idx < 3 ? undefined : 'lazy'}
-            decoding="async"
-            class:list={[
-              'project-photo aspect-[4/3] w-full object-cover',
-              photo.alignTop ? 'object-top' : 'object-center',
-            ]}
+          <!-- Subtle top gold architectural hairline reveal on hover -->
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#feb801] transition-transform duration-300 group-hover:scale-x-100"
           />
+
+          <div class="overflow-hidden border border-[var(--border-hairline)] bg-[#04222d]">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              fetchpriority={idx < 3 ? 'high' : undefined}
+              loading={idx < 3 ? undefined : 'lazy'}
+              decoding="async"
+              class:list={[
+                'project-photo aspect-[4/3] w-full object-cover',
+                photo.alignTop ? 'object-top' : 'object-center',
+              ]}
+            />
+          </div>
         </figure>
       ))
     }
