@@ -104,6 +104,28 @@
   --radius-sharp: 0px;
   --radius-badge: 5px;
 
+  /* Progressive enhancement gradient interpolation token (visual-effects guide) */
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* Deep petrol diffused scrim over the Inicio aerial photograph (WCAG AA+ contrast on all stops) */
+.hero-scrim {
+  background: linear-gradient(
+    to right var(--in-oklab),
+    rgba(4, 34, 45, 0.92) 0%,
+    rgba(4, 34, 45, 0.78) 52%,
+    rgba(4, 34, 45, 0.52) 100%
+  );
+}
+
+:root {
+
   /* Native browser UI theming synced with <meta name="color-scheme"> */
   color-scheme: light dark;
   accent-color: var(--accent-petrol);

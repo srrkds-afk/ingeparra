@@ -1,236 +1,74 @@
 ---
-import { BROCHURE_METRICS, COMPANY, HERO_FOLIOS } from '../data/ingeparra';
-
-const initialFolio = HERO_FOLIOS[0];
+import { HOME_KPIS } from '../data/ingeparra';
 ---
 
-<section
-  id="inicio"
-  tabindex="-1"
-  aria-label="Portada institucional INGEPARRA S.A.S."
-  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(14px,2vw,24px)] pb-[clamp(48px,6vw,84px)]"
->
-  <!-- Full-bleed Framed Architectural Photograph (0px radius, zero shadow, zero top badge clutter) -->
+<section id="inicio" aria-labelledby="hero-heading" class="w-full">
+  <!-- Diffused Aerial Banner (Zero Buttons, Zero Chips, Pure Architectural Typography) -->
   <div
-    class="reveal-stagger relative h-[clamp(390px,64vh,670px)] w-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+    class="relative isolate flex min-h-[clamp(420px,56vh,580px)] w-full items-center overflow-hidden border-b border-[var(--border-hairline)] bg-[#04222d]"
   >
-    {
-      HERO_FOLIOS.map((folio, idx) => (
-        <figure
-          data-hero-slide={folio.id}
-          data-active={idx === 0 ? 'true' : 'false'}
-          aria-hidden={idx === 0 ? 'false' : 'true'}
-          class="hero-slide absolute inset-0 m-0 h-full w-full"
-        >
-          <img
-            src={folio.image}
-            alt={folio.alt}
-            width={folio.width}
-            height={folio.height}
-            fetchpriority={idx === 0 ? 'high' : 'low'}
-            loading={idx === 0 ? undefined : 'lazy'}
-            decoding="async"
-            class="h-full w-full object-cover object-center"
-          />
-        </figure>
-      ))
-    }
-  </div>
+    <img
+      src="/images/hero-claret-banner.webp"
+      alt=""
+      aria-hidden="true"
+      width="1024"
+      height="401"
+      fetchpriority="high"
+      decoding="async"
+      class="pointer-events-none absolute inset-0 -z-20 h-full w-full scale-[1.04] object-cover object-center blur-[2.5px]"
+    />
+    <div class="hero-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Primary Editorial Caption Row Below Photograph (Kobu Composition) -->
-  <div
-    class="reveal-stagger reveal-delay-1 mt-[18px] flex flex-col justify-between gap-4 md:flex-row md:items-start"
-  >
-    <div class="min-w-0">
-      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+    <div
+      class="reveal-stagger mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] py-[clamp(56px,7vw,96px)]"
+    >
+      <div class="max-w-[960px]">
+        <p class="editorial-label m-0 flex items-center gap-3 text-[11px] font-semibold text-[#feb801]">
+          <span class="inline-block h-[1.5px] w-6 bg-[#feb801]" aria-hidden="true"></span>
+          <span>Ingeniería civil · Interventoría y construcción</span>
+        </p>
+
         <h1
-          class="font-editorial m-0 text-[clamp(1.7rem,2.45vw,2.3rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[var(--ink-primary)]"
+          id="hero-heading"
+          class="font-editorial mt-4 mb-0 text-[clamp(1.9rem,3.6vw,3.25rem)] font-medium uppercase leading-[1.06] tracking-[0.015em] text-[#f7f4ee]"
         >
-          Construcción, consultoría e interventoría de obra civil
+          <span class="block">Interventoría y construcción</span>
+          <span class="block text-[#feb801]">con criterio técnico</span>
         </h1>
-        <a
-          href="/experiencias"
-          aria-label="Ver proyectos y experiencias realizadas"
-          class="font-editorial inline-flex items-center text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] no-underline transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
-        >
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
 
-      <p
-        id="hero-work-caption"
-        class="editorial-label mt-[8px] mb-0 text-[11px] font-medium leading-[1.55] text-[var(--ink-muted)]"
-      >
-        <span id="hero-work-title" class="text-[var(--ink-secondary)]">
-          {initialFolio.workTitle}
-        </span>
-        <span class="mx-2 text-[var(--accent-terracotta)]" aria-hidden="true">·</span>
-        <span id="hero-work-location">{initialFolio.location}</span>
-      </p>
-    </div>
-
-    <!-- Right Anchor: Clean Scope + Quiet Folio Switcher -->
-    <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
-      <p
-        id="hero-work-scope"
-        class="editorial-label m-0 text-[11px] font-medium leading-[1.45] text-[var(--ink-primary)]"
-      >
-        {initialFolio.scopeLabel}
-      </p>
-
-      <div
-        class="flex items-center gap-4"
-        role="group"
-        aria-label="Seleccionar obra destacada en portada"
-      >
-        <span class="editorial-label text-[10px] font-medium text-[var(--ink-muted)]">
-          Obra en portada
-        </span>
-        <div class="flex items-center gap-3">
-          {
-            HERO_FOLIOS.map((folio, idx) => (
-              <button
-                type="button"
-                data-folio-btn={folio.id}
-                data-title={folio.workTitle}
-                data-location={folio.location}
-                data-scope={folio.scopeLabel}
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-                aria-label={`Ver obra ${folio.index}: ${folio.workTitle}`}
-                class="folio-btn"
-              >
-                {folio.index}
-              </button>
-            ))
-          }
-        </div>
+        <p class="mt-5 mb-0 max-w-[54ch] font-sans text-[15.5px] leading-[1.64] text-[#e3ecee]">
+          Somos una firma privada de ingeniería civil dedicada a la interventoría, el diseño desde
+          ingeniería básica y la construcción llave en mano de obras de infraestructura. Acompañamos
+          cada proyecto desde los estudios y permisos hasta su entrega real en Norte de Santander.
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- Institutional Ledger Strip (Hairline-separated, Zero Cards, Pure Editorial Typography) -->
-  <div
-    class="reveal-stagger reveal-delay-2 mt-[clamp(24px,3vw,36px)] grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-[22px] lg:grid-cols-[1.35fr_1.05fr_1.4fr] lg:gap-10"
-  >
-    <div>
-      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
-        {COMPANY.legalName} · Desde {COMPANY.founded} ({COMPANY.priorExperienceYears} años de trayectoria)
-      </p>
-      <p class="mt-2 mb-0 max-w-[46ch] font-sans text-[14.5px] leading-[1.58] text-[var(--ink-secondary)]">
-        {COMPANY.summary}
-      </p>
-    </div>
-
-    <div class="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
-        Dirección técnica y sede
-      </p>
-      <p class="font-editorial mt-2 mb-0 text-[17px] font-medium leading-snug text-[var(--ink-primary)]">
-        {COMPANY.director}
-      </p>
-      <p class="mt-1 mb-0 font-sans text-[13.5px] leading-[1.5] text-[var(--ink-secondary)]">
-        {COMPANY.directorCredentials}
-      </p>
-      <p class="editorial-label mt-2.5 mb-0 text-[10px] font-medium text-[var(--ink-muted)]">
-        {COMPANY.address} · Cúcuta
-      </p>
-    </div>
-
-    <div class="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-amber)]">
-        Obras ejecutadas y supervisadas
-      </p>
-      <dl class="mt-2.5 mb-0 grid grid-cols-2 gap-x-5 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-        {
-          BROCHURE_METRICS.map((metric) => (
-            <div class="min-w-0">
-              <dt class="font-editorial text-[23px] font-medium leading-none tracking-[-0.01em] text-[var(--ink-primary)]">
-                {metric.value}
-              </dt>
-              <dd class="m-0 mt-1 font-sans text-[12px] leading-[1.35] text-[var(--ink-muted)]">
-                {metric.label}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
+  <!-- Attached 4-Column Institutional KPI Strip (Hairline Dividers, Zero Clutter) -->
+  <div class="w-full border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <dl
+      class="reveal-stagger reveal-delay-1 mx-auto m-0 grid w-full max-w-[1440px] grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        HOME_KPIS.map((kpi, idx) => (
+          <div
+            class:list={[
+              'flex flex-col items-center justify-center px-4 py-[clamp(24px,3vw,36px)] text-center',
+              idx < 2 && 'border-b border-[var(--border-hairline)] lg:border-b-0',
+              idx % 2 === 0 && 'border-r border-[var(--border-hairline)]',
+              idx === 1 && 'lg:border-r lg:border-[var(--border-hairline)]',
+            ]}
+          >
+            <dt class="font-editorial text-[clamp(2rem,3.1vw,2.75rem)] font-medium leading-none tracking-[-0.01em] text-[var(--accent-petrol)]">
+              {kpi.value}
+            </dt>
+            <dd class="editorial-label m-0 mt-2.5 text-[10.5px] font-medium text-[var(--ink-muted)]">
+              {kpi.label}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
-
-  <!-- Editorial Page Links Strip (Same-Tab MPA Continuation) -->
-  <nav
-    aria-label="Explorar secciones del sitio"
-    class="mt-[clamp(28px,3.5vw,44px)] grid grid-cols-1 border-t border-[var(--border-hairline)] sm:grid-cols-2"
-  >
-    <a
-      href="/nosotros"
-      class="group flex items-baseline justify-between gap-4 border-b border-[var(--border-hairline)] py-5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)] sm:border-r sm:border-b-0 sm:pr-8"
-    >
-      <div>
-        <span class="editorial-label block text-[10px] font-semibold text-[var(--accent-terracotta)]">
-          01 · Firma e historia
-        </span>
-        <span class="font-editorial mt-1 block text-[21px] font-normal leading-snug">
-          Conocer a nuestro equipo en Nosotros
-        </span>
-      </div>
-      <span
-        aria-hidden="true"
-        class="font-editorial shrink-0 text-[22px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      >
-        ↗
-      </span>
-    </a>
-
-    <a
-      href="/experiencias"
-      class="group flex items-baseline justify-between gap-4 py-5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-petrol)] sm:pl-8"
-    >
-      <div>
-        <span class="editorial-label block text-[10px] font-semibold text-[var(--accent-amber)]">
-          02 · Portafolio de obra real
-        </span>
-        <span class="font-editorial mt-1 block text-[21px] font-normal leading-snug">
-          Explorar los 38 proyectos en Experiencias
-        </span>
-      </div>
-      <span
-        aria-hidden="true"
-        class="font-editorial shrink-0 text-[22px] text-[var(--accent-petrol)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      >
-        ↗
-      </span>
-    </a>
-  </nav>
 </section>
-
-<script>
-  const folioButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-folio-btn]'));
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-  const titleEl = document.getElementById('hero-work-title');
-  const locationEl = document.getElementById('hero-work-location');
-  const scopeEl = document.getElementById('hero-work-scope');
-
-  function activateFolio(btn: HTMLButtonElement) {
-    const id = btn.dataset.folioBtn;
-    if (!id) return;
-
-    for (const b of folioButtons) {
-      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-    }
-
-    for (const slide of slides) {
-      const isTarget = slide.dataset.heroSlide === id;
-      slide.dataset.active = isTarget ? 'true' : 'false';
-      slide.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
-    }
-
-    if (titleEl) titleEl.textContent = btn.dataset.title ?? '';
-    if (locationEl) locationEl.textContent = btn.dataset.location ?? '';
-    if (scopeEl) scopeEl.textContent = btn.dataset.scope ?? '';
-  }
-
-  for (const btn of folioButtons) {
-    btn.addEventListener('click', () => activateFolio(btn));
-  }
-</script>

@@ -16,9 +16,16 @@ export interface HeroFolio {
   alt: string;
 }
 
-export interface BrochureMetric {
+export interface HomeKpi {
   value: string;
   label: string;
+}
+
+export interface BrochureMetric {
+  index: string;
+  value: string;
+  title: string;
+  description: string;
 }
 
 export interface CompanyValue {
@@ -135,13 +142,51 @@ export const HERO_FOLIOS: HeroFolio[] = [
   },
 ];
 
-// Cifras verificadas del brochure institucional (página 8)
+// Indicadores principales de portada (160+ confirmado por el cliente; resto del brochure institucional)
+export const HOME_KPIS: HomeKpi[] = [
+  { value: '160+', label: 'Proyectos ejecutados' },
+  { value: '20+', label: 'Años de experiencia' },
+  { value: '54', label: 'Contratos de interventoría' },
+  { value: '2018', label: 'Constituida en Cúcuta' },
+];
+
+// Desglose por especialidad verificado del brochure institucional (página 8)
 export const BROCHURE_METRICS: BrochureMetric[] = [
-  { value: '54', label: 'Contratos de supervisión e interventoría' },
-  { value: '31', label: 'Edificaciones institucionales y privadas' },
-  { value: '22', label: 'Infraestructura vial y saneamiento' },
-  { value: '18', label: 'Obras de mitigación y protección' },
-  { value: '15', label: 'Escenarios institucionales y deportivos' },
+  {
+    index: '01',
+    value: '54',
+    title: 'Supervisión e interventoría',
+    description:
+      'Contratos de interventoría técnica, administrativa y financiera ejecutados en el sector público y privado.',
+  },
+  {
+    index: '02',
+    value: '31',
+    title: 'Edificaciones institucionales y privadas',
+    description:
+      'Estudios, diseños, remodelación y construcción de infraestructura residencial, comercial e institucional.',
+  },
+  {
+    index: '03',
+    value: '22',
+    title: 'Infraestructura vial y saneamiento',
+    description:
+      'Mejoramiento de vías terciarias en placa huella, pavimentación urbana en concreto y redes sanitarias.',
+  },
+  {
+    index: '04',
+    value: '18',
+    title: 'Mitigación y protección',
+    description:
+      'Obras de estabilización en riberas de ríos, muros en gaviones y control preventivo frente a deslizamientos.',
+  },
+  {
+    index: '05',
+    value: '15',
+    title: 'Escenarios institucionales y deportivos',
+    description:
+      'Coliseos, pistas de atletismo, parques principales, aulas múltiples y espacios comunitarios seguros.',
+  },
 ];
 
 export const COMPANY_VALUES: CompanyValue[] = [
