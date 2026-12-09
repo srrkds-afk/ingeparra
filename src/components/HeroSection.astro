@@ -3,9 +3,9 @@ import { HOME_KPIS } from '../data/ingeparra';
 ---
 
 <section id="inicio" aria-labelledby="hero-heading" class="w-full">
-  <!-- Diffused Aerial Banner (Zero Buttons, Zero Chips, Pure Architectural Typography) -->
+  <!-- Diffused Aerial Banner (Zero Buttons, Zero Chips, Spacious Editorial Presence) -->
   <div
-    class="relative isolate flex min-h-[clamp(420px,56vh,580px)] w-full items-center overflow-hidden border-b border-[var(--border-hairline)] bg-[#04222d]"
+    class="relative isolate flex min-h-[clamp(480px,64vh,660px)] w-full items-center overflow-hidden border-b border-[var(--border-hairline)] bg-[#04222d]"
   >
     <img
       src="/images/hero-claret-banner.webp"
@@ -20,47 +20,40 @@ import { HOME_KPIS } from '../data/ingeparra';
     <div class="hero-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div
-      class="reveal-stagger mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] py-[clamp(56px,7vw,96px)]"
+      class="reveal-stagger mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] py-[clamp(68px,8.5vw,116px)]"
     >
-      <div class="max-w-[960px]">
+      <div class="max-w-[920px]">
         <p class="editorial-label m-0 flex items-center gap-3 text-[11px] font-semibold text-[#feb801]">
-          <span class="inline-block h-[1.5px] w-6 bg-[#feb801]" aria-hidden="true"></span>
-          <span>Ingeniería civil · Interventoría y construcción</span>
+          <span class="inline-block h-[1.5px] w-7 bg-[#feb801]" aria-hidden="true"></span>
+          <span>Ingeniería civil · Norte de Santander</span>
         </p>
 
         <h1
           id="hero-heading"
-          class="font-editorial mt-4 mb-0 text-[clamp(1.9rem,3.6vw,3.25rem)] font-medium uppercase leading-[1.06] tracking-[0.015em] text-[#f7f4ee]"
+          class="font-editorial mt-5 mb-0 text-[clamp(2.05rem,3.9vw,3.55rem)] font-medium uppercase leading-[1.06] tracking-[0.015em] text-[#f7f4ee]"
         >
-          <span class="block">Interventoría y construcción</span>
-          <span class="block text-[#feb801]">con criterio técnico</span>
+          <span class="block">Construimos con rigor,</span>
+          <span class="block text-[#feb801]">acompañamos cada obra</span>
         </h1>
 
-        <p class="mt-5 mb-0 max-w-[54ch] font-sans text-[15.5px] leading-[1.64] text-[#e3ecee]">
-          Somos una firma privada de ingeniería civil dedicada a la interventoría, el diseño desde
-          ingeniería básica y la construcción llave en mano de obras de infraestructura. Acompañamos
-          cada proyecto desde los estudios y permisos hasta su entrega real en Norte de Santander.
+        <p class="mt-6 mb-0 max-w-[54ch] font-sans text-[16px] leading-[1.68] text-[#e3ecee]">
+          Convertimos ideas y planos en espacios pensados para durar. Desde el diseño inicial y la
+          interventoría en terreno hasta la entrega llave en mano, cuidamos cada proyecto con
+          cercanía y criterio propio.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- Attached 4-Column Institutional KPI Strip (Hairline Dividers, Zero Clutter) -->
+  <!-- Attached 3-Column Confirmed KPI Strip (160+, 20+, 2018) -->
   <div class="w-full border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
     <dl
-      class="reveal-stagger reveal-delay-1 mx-auto m-0 grid w-full max-w-[1440px] grid-cols-2 lg:grid-cols-4"
+      class="reveal-stagger reveal-delay-1 mx-auto m-0 grid w-full max-w-[1440px] grid-cols-1 divide-y divide-[var(--border-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
       {
-        HOME_KPIS.map((kpi, idx) => (
-          <div
-            class:list={[
-              'flex flex-col items-center justify-center px-4 py-[clamp(24px,3vw,36px)] text-center',
-              idx < 2 && 'border-b border-[var(--border-hairline)] lg:border-b-0',
-              idx % 2 === 0 && 'border-r border-[var(--border-hairline)]',
-              idx === 1 && 'lg:border-r lg:border-[var(--border-hairline)]',
-            ]}
-          >
-            <dt class="font-editorial text-[clamp(2rem,3.1vw,2.75rem)] font-medium leading-none tracking-[-0.01em] text-[var(--accent-petrol)]">
+        HOME_KPIS.map((kpi) => (
+          <div class="flex flex-col items-center justify-center px-6 py-[clamp(26px,3.2vw,40px)] text-center">
+            <dt class="font-editorial text-[clamp(2.15rem,3.3vw,2.9rem)] font-medium leading-none tracking-[-0.01em] text-[var(--accent-petrol)]">
               {kpi.value}
             </dt>
             <dd class="editorial-label m-0 mt-2.5 text-[10.5px] font-medium text-[var(--ink-muted)]">

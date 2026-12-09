@@ -1,0 +1,115 @@
+---
+import { HOME_PILLARS } from '../data/ingeparra';
+---
+
+<section
+  id="servicios"
+  aria-labelledby="home-pillars-heading"
+  class="below-fold-section mx-auto w-full max-w-[1440px] border-b border-[var(--border-hairline)] px-[clamp(16px,2.5vw,36px)] py-[clamp(72px,9vw,120px)]"
+>
+  <!-- Editorial Header -->
+  <div class="mx-auto max-w-[740px] text-center">
+    <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-amber)]">
+      Lo que hacemos · Tres pilares de trabajo
+    </p>
+    <h2
+      id="home-pillars-heading"
+      class="font-editorial mt-3.5 mb-0 text-[clamp(2rem,3.2vw,2.85rem)] font-normal leading-[1.12] tracking-[-0.012em] text-[var(--ink-primary)]"
+    >
+      Cada proyecto merece criterio, presencia y un buen cierre
+    </h2>
+    <p class="mx-auto mt-4 mb-0 max-w-[56ch] font-sans text-[15.5px] leading-[1.66] text-[var(--ink-secondary)]">
+      No trabajamos en serie: escuchamos cada reto, planeamos con claridad y acompañamos la obra de
+      cerca para que el resultado final hable por sí solo.
+    </p>
+  </div>
+
+  <!-- 3-Column Numbered Editorial Pillars (Inspired by Reference, Elevated in INGEPARRA Palette) -->
+  <div class="mt-[clamp(36px,4.5vw,56px)] grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
+    {
+      HOME_PILLARS.map((pillar) => (
+        <article class="group relative flex flex-col items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-[clamp(26px,3vw,40px)] py-[clamp(36px,4.2vw,52px)] text-center transition-colors duration-200 hover:border-[var(--border-strong)]">
+          <!-- Subtle top accent bar -->
+          <span
+            aria-hidden="true"
+            class="absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-[#feb801] transition-transform duration-300 group-hover:scale-x-100"
+          />
+
+          <div class="flex flex-col items-center">
+            <span class="editorial-label text-[12px] font-semibold tracking-[0.2em] text-[var(--accent-petrol)]">
+              {pillar.index}
+            </span>
+
+            <h3 class="font-editorial mt-4 mb-0 text-[clamp(1.6rem,2.1vw,1.95rem)] font-medium leading-[1.18] text-[var(--ink-primary)]">
+              {pillar.title}
+            </h3>
+
+            <p class="editorial-label mt-2 mb-0 text-[10px] font-semibold text-[var(--accent-terracotta)]">
+              {pillar.subtitle}
+            </p>
+
+            <p class="mt-5 mb-0 max-w-[34ch] font-sans text-[15px] leading-[1.68] text-[var(--ink-secondary)]">
+              {pillar.description}
+            </p>
+          </div>
+
+          <!-- Bespoke Architectural Icon at Bottom -->
+          <div
+            class="mt-9 flex h-16 w-16 items-center justify-center border border-[var(--border-hairline)] text-[var(--accent-petrol)] transition-colors duration-200 group-hover:border-[var(--accent-petrol)]"
+            aria-hidden="true"
+          >
+            {pillar.icon === 'build' && (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              >
+                <path d="M5 27h22" />
+                <path d="M8 27V11l8-5 8 5v16" />
+                <path d="M13 27v-7h6v7" />
+                <path d="M13 14h2M17 14h2" stroke="#feb801" stroke-width="1.8" />
+              </svg>
+            )}
+            {pillar.icon === 'field' && (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              >
+                <path d="M4 16s4.8-7.5 12-7.5S28 16 28 16s-4.8 7.5-12 7.5S4 16 4 16Z" />
+                <circle cx="16" cy="16" r="3.6" />
+                <circle cx="16" cy="16" r="1.2" fill="#feb801" stroke="none" />
+              </svg>
+            )}
+            {pillar.icon === 'design' && (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              >
+                <path d="M6 26L26 6v20H6Z" />
+                <path d="M14 26v-8h8" />
+                <path d="M9 12h4M11 10v4" stroke="#feb801" stroke-width="1.7" />
+              </svg>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

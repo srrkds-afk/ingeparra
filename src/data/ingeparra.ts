@@ -21,6 +21,30 @@ export interface HomeKpi {
   label: string;
 }
 
+export interface HomePillar {
+  index: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: 'build' | 'field' | 'design';
+}
+
+export interface HomeApproachStep {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export interface HomeShowcaseWork {
+  title: string;
+  location: string;
+  tag: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface BrochureMetric {
   index: string;
   value: string;
@@ -85,11 +109,11 @@ export const COMPANY = {
   city: 'San José de Cúcuta, Norte de Santander',
   email: 'ing.interpar@hotmail.com',
   summary:
-    'Firma privada dedicada a la construcción llave en mano, el diseño desde ingeniería básica y la interventoría técnica de proyectos de infraestructura civil, eléctrica y mecánica en Norte de Santander.',
+    'Somos una firma privada de ingeniería civil que acompaña proyectos de obra, diseño e interventoría en Norte de Santander, uniendo criterio técnico con trato cercano y resultados reales.',
   introLead:
-    'Abrimos nuestras puertas en 2018 en San José de Cúcuta respaldados por más de veinte años de trayectoria directa de nuestra representante legal en la ejecución y supervisión de obras de infraestructura.',
+    'Nacimos en 2018 en San José de Cúcuta sobre más de veinte años de experiencia directa en terreno, con una idea sencilla: construir bien se nota en cada detalle y perdura en el tiempo.',
   introSupport:
-    'Acompañamos cada proyecto de principio a fin: desde estudios, permisos, planos y memorias técnicas avaladas por la normativa vigente, hasta la construcción y entrega real en campo.',
+    'Desde el primer boceto, los estudios y los permisos hasta el día de la entrega, trabajamos al lado de cada cliente para que su inversión se convierta en un espacio sólido, funcional y bien ejecutado.',
   mission:
     'Brindar valor agregado a los requerimientos y necesidades de nuestros clientes en el sector privado y público mediante servicios de ingeniería, construcción, interventoría, diseño, operación y gerencia de proyectos de infraestructura civil, industrial y energética.',
   vision:
@@ -142,12 +166,92 @@ export const HERO_FOLIOS: HeroFolio[] = [
   },
 ];
 
-// Indicadores principales de portada (160+ confirmado por el cliente; resto del brochure institucional)
+// Indicadores principales confirmados de portada (3 datos verificados por el cliente)
 export const HOME_KPIS: HomeKpi[] = [
-  { value: '160+', label: 'Proyectos ejecutados' },
-  { value: '20+', label: 'Años de experiencia' },
-  { value: '54', label: 'Contratos de interventoría' },
-  { value: '2018', label: 'Constituida en Cúcuta' },
+  { value: '160+', label: 'Proyectos realizados' },
+  { value: '20+', label: 'Años de trayectoria' },
+  { value: '2018', label: 'Constituidos en Cúcuta' },
+];
+
+// Pilares editoriales de portada (diseño inspirado en 3 columnas numeradas, copy propio de INGEPARRA)
+export const HOME_PILLARS: HomePillar[] = [
+  {
+    index: '01',
+    title: 'Obras que perduran',
+    subtitle: 'Construcción llave en mano',
+    description:
+      'Damos forma a viviendas campestres, sedes administrativas, aulas y escenarios comunitarios. Coordinamos cada material, frente de trabajo y acabado para entregar espacios listos para vivirse.',
+    icon: 'build',
+  },
+  {
+    index: '02',
+    title: 'Mirada experta en obra',
+    subtitle: 'Interventoría y acompañamiento',
+    description:
+      'Cuidamos cada proyecto como si fuera propio. Acompañamos la ejecución directamente en terreno para proteger la calidad, los tiempos y la inversión, anticipando decisiones con criterio independiente.',
+    icon: 'field',
+  },
+  {
+    index: '03',
+    title: 'Diseño con propósito',
+    subtitle: 'Estudios, planos y consultoría',
+    description:
+      'Todo buen proyecto empieza antes de la primera excavación. Estructuramos diseños arquitectónicos, ingeniería básica, presupuestos y permisos para que construir sea un proceso claro y sin sobresaltos.',
+    icon: 'design',
+  },
+];
+
+// Recorrido editorial de cómo trabaja INGEPARRA en la portada
+export const HOME_APPROACH_STEPS: HomeApproachStep[] = [
+  {
+    index: '01',
+    title: 'Escuchamos y proyectamos',
+    description:
+      'Entendemos tu necesidad, recorremos el terreno y convertimos la idea en planos claros, viables y respaldados por la normativa.',
+  },
+  {
+    index: '02',
+    title: 'Construimos con presencia real',
+    description:
+      'Estamos en la obra todos los días, cuidando el orden, la seguridad del equipo y la calidad de cada metro ejecutado.',
+  },
+  {
+    index: '03',
+    title: 'Entregamos con respaldo',
+    description:
+      'Cerramos cada etapa con transparencia y cercanía, dejando obras funcionales que responden con hechos.',
+  },
+];
+
+// Muestra fotográfica real en portada (3 obras verificadas del brochure)
+export const HOME_SHOWCASE_WORKS: HomeShowcaseWork[] = [
+  {
+    title: 'Casa Campestre — Recta Corozal',
+    location: 'San José de Cúcuta',
+    tag: 'Diseño y Construcción',
+    image: '/images/proyecto-casa-corozal-obra.webp',
+    width: 802,
+    height: 345,
+    alt: 'Fachada construida de la Casa Campestre en la Recta Corozal ejecutada por INGEPARRA S.A.S.',
+  },
+  {
+    title: 'Coliseo Eustorgio Colmenares',
+    location: 'San José de Cúcuta',
+    tag: 'Interventoría',
+    image: '/images/hero-coliseo-colmenares.webp',
+    width: 912,
+    height: 774,
+    alt: 'Vista aérea del Coliseo Eustorgio Colmenares en San José de Cúcuta tras su adecuación',
+  },
+  {
+    title: 'Ronda Hídrica en Ábrego',
+    location: 'Ábrego, Norte de Santander',
+    tag: 'Mitigación y Protección',
+    image: '/images/proyecto-ronda-hidrica-abrego.webp',
+    width: 865,
+    height: 408,
+    alt: 'Muros en gaviones y canalización en piedra para la recuperación de la ronda hídrica en Ábrego',
+  },
 ];
 
 // Desglose por especialidad verificado del brochure institucional (página 8)
