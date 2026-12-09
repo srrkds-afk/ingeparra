@@ -173,7 +173,9 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -184,6 +186,20 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   line-height: 1.43;
+}
+
+section[id] {
+  scroll-margin-top: 68px;
+}
+
+section[id]:focus {
+  outline: none;
+}
+
+/* Defer rendering for heavy below-the-fold sections only (never above-the-fold hero) */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 960px;
 }
 
 ::selection {
@@ -220,7 +236,12 @@ body {
   font-family: var(--font-display);
 }
 
-/* Nav link editorial hairline underline hover (left to right) */
+/* Native CSS Scrollspy container + Fallback */
+nav[data-scrollspy] {
+  scroll-target-group: auto;
+}
+
+/* Nav link editorial hairline underline hover & active scrollspy state */
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -237,20 +258,24 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
+  height: 1.5px;
   background-color: var(--accent-amber);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+nav[data-scrollspy] .nav-link:is(:target-current, .target-current) {
   color: var(--accent-petrol);
 }
 
 .nav-link:hover::after,
-.nav-link:focus-visible::after {
+.nav-link:focus-visible::after,
+nav[data-scrollspy] .nav-link:is(:target-current, .target-current)::after {
   transform: scaleX(1);
 }
 
@@ -281,16 +306,81 @@ body {
   flex-shrink: 0;
 }
 
+/* Discipline filter tag inside Projects section (5px Kobu badge grammar) */
+.discipline-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--border-hairline);
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.discipline-tag:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.discipline-tag[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.discipline-tag .discipline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--border-hairline);
+  flex-shrink: 0;
+  transition: background-color 180ms ease;
+}
+
+.discipline-tag[aria-pressed="true"] .discipline-dot {
+  background-color: #feb801;
+}
+
 /* Hero Folio Crossfade (GPU-only opacity) */
 .hero-slide {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .hero-slide[data-active="true"] {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Quiet image hover frame inside Projects gallery */
+.project-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-photo {
+    transform: scale(1.018);
+  }
 }
 
 /* Folio selector button */
@@ -319,7 +409,9 @@ body {
   background-color: var(--accent-amber);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 220ms ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 220ms ease;
+  }
 }
 
 .folio-btn:hover {
@@ -328,14 +420,14 @@ body {
 
 .folio-btn[aria-pressed="true"] {
   color: var(--ink-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .folio-btn[aria-pressed="true"]::after {
   transform: scaleX(1);
 }
 
-/* Native Modal Dialogs (Search & Mobile Nav) */
+/* Native Modal Dialog (Mobile Navigation Only) */
 dialog.editorial-dialog {
   margin: auto;
   padding: 0;
@@ -343,8 +435,8 @@ dialog.editorial-dialog {
   border-radius: var(--radius-sharp);
   background-color: var(--bg-surface);
   color: var(--ink-primary);
-  width: min(680px, calc(100vw - 32px));
-  max-height: min(82dvh, 660px);
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(82dvh, 560px);
   overflow: hidden;
 }
 
@@ -353,7 +445,7 @@ dialog.editorial-dialog::backdrop {
   backdrop-filter: blur(2px);
 }
 
-/* Subtle editorial entrance */
+/* Subtle editorial entrance (opted-in under reduced-motion no-preference so reduced motion always stays visible) */
 @keyframes editorial-reveal {
   from {
     opacity: 0;
@@ -365,29 +457,14 @@ dialog.editorial-dialog::backdrop {
   }
 }
 
-.reveal-stagger {
-  animation: editorial-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.reveal-delay-1 {
-  animation-delay: 80ms;
-}
-
-.reveal-delay-2 {
-  animation-delay: 160ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-stagger {
+    animation: editorial-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .reveal-stagger,
-  .hero-slide,
-  .nav-link,
-  .nav-link::after,
-  .folio-btn,
-  .folio-btn::after {
-    animation: none !important;
-    transition: none !important;
+  .reveal-delay-1 {
+    animation-delay: 80ms;
+  }
+  .reveal-delay-2 {
+    animation-delay: 160ms;
   }
 }

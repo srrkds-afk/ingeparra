@@ -6,10 +6,11 @@ const initialFolio = HERO_FOLIOS[0];
 
 <section
   id="inicio"
+  tabindex="-1"
   aria-label="Portada institucional INGEPARRA S.A.S."
-  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(14px,2vw,24px)] pb-[clamp(44px,5vw,72px)]"
+  class="mx-auto w-full max-w-[1440px] px-[clamp(16px,2.5vw,36px)] pt-[clamp(14px,2vw,24px)] pb-[clamp(48px,6vw,84px)]"
 >
-  <!-- Full-bleed Framed Architectural Photograph (0px radius, zero shadow, zero gradient overlay) -->
+  <!-- Full-bleed Framed Architectural Photograph (0px radius, zero shadow, zero top badge clutter) -->
   <div
     class="reveal-stagger relative h-[clamp(390px,64vh,670px)] w-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
   >
@@ -34,17 +35,9 @@ const initialFolio = HERO_FOLIOS[0];
         </figure>
       ))
     }
-
-    <!-- Kobu Top-Left Featured Badge (5px radius, hairline border, INGEPARRA amber dot) -->
-    <div class="pointer-events-none absolute top-[14px] left-[14px] z-10">
-      <span id="hero-badge" class="kobu-badge">
-        <span class="kobu-badge-dot" aria-hidden="true"></span>
-        <span id="hero-badge-text">{initialFolio.badge}</span>
-      </span>
-    </div>
   </div>
 
-  <!-- Primary Editorial Caption Row Below Photograph (Kobu Exact Composition) -->
+  <!-- Primary Editorial Caption Row Below Photograph (Kobu Composition) -->
   <div
     class="reveal-stagger reveal-delay-1 mt-[18px] flex flex-col justify-between gap-4 md:flex-row md:items-start"
   >
@@ -53,16 +46,15 @@ const initialFolio = HERO_FOLIOS[0];
         <h1
           class="font-editorial m-0 text-[clamp(1.7rem,2.45vw,2.3rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[var(--ink-primary)]"
         >
-          Interventoría, consultoría y construcción de obra civil
+          Construcción, consultoría e interventoría de obra civil
         </h1>
-        <button
-          type="button"
-          data-open-directory="Obras"
-          aria-label="Explorar portafolio de obras e interventorías"
-          class="font-editorial inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
+        <a
+          href="#experiencias"
+          aria-label="Ver proyectos y experiencias realizadas"
+          class="font-editorial inline-flex items-center text-[clamp(1.35rem,2vw,1.9rem)] font-normal leading-none text-[var(--accent-petrol)] no-underline transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
         >
           <span aria-hidden="true">↗</span>
-        </button>
+        </a>
       </div>
 
       <p
@@ -74,20 +66,16 @@ const initialFolio = HERO_FOLIOS[0];
         </span>
         <span class="mx-2 text-[var(--accent-terracotta)]" aria-hidden="true">·</span>
         <span id="hero-work-location">{initialFolio.location}</span>
-        <span class="mx-2 text-[var(--accent-terracotta)]" aria-hidden="true">·</span>
-        <span id="hero-work-ref">{initialFolio.contractRef}</span>
       </p>
     </div>
 
-    <!-- Right Anchor: Entity & Scope + Quiet Folio Switcher (Zero Prices) -->
+    <!-- Right Anchor: Clean Scope + Quiet Folio Switcher -->
     <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
       <p
-        id="hero-right-anchor"
+        id="hero-work-scope"
         class="editorial-label m-0 text-[11px] font-medium leading-[1.45] text-[var(--ink-primary)]"
       >
-        <span id="hero-work-entity">{initialFolio.entity}</span>
-        <span class="mx-2 text-[var(--accent-amber)]" aria-hidden="true">/</span>
-        <span id="hero-work-scope" class="text-[var(--ink-muted)]">{initialFolio.scopeLabel}</span>
+        {initialFolio.scopeLabel}
       </p>
 
       <div
@@ -104,11 +92,8 @@ const initialFolio = HERO_FOLIOS[0];
               <button
                 type="button"
                 data-folio-btn={folio.id}
-                data-badge={folio.badge}
                 data-title={folio.workTitle}
                 data-location={folio.location}
-                data-ref={folio.contractRef}
-                data-entity={folio.entity}
                 data-scope={folio.scopeLabel}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 aria-label={`Ver obra ${folio.index}: ${folio.workTitle}`}
@@ -125,13 +110,13 @@ const initialFolio = HERO_FOLIOS[0];
 
   <!-- Institutional Ledger Strip (Hairline-separated, Zero Cards, Pure Editorial Typography) -->
   <div
-    class="reveal-stagger reveal-delay-2 mt-[clamp(24px,3vw,36px)] grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-[20px] lg:grid-cols-[1.35fr_1.05fr_1.4fr] lg:gap-10"
+    class="reveal-stagger reveal-delay-2 mt-[clamp(24px,3vw,36px)] grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-[22px] lg:grid-cols-[1.35fr_1.05fr_1.4fr] lg:gap-10"
   >
     <div>
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
         {COMPANY.legalName} · Desde {COMPANY.founded} ({COMPANY.priorExperienceYears} años de trayectoria)
       </p>
-      <p class="mt-2 mb-0 max-w-[46ch] font-sans text-[14.5px] leading-[1.55] text-[var(--ink-secondary)]">
+      <p class="mt-2 mb-0 max-w-[46ch] font-sans text-[14.5px] leading-[1.58] text-[var(--ink-secondary)]">
         {COMPANY.summary}
       </p>
     </div>
@@ -153,7 +138,7 @@ const initialFolio = HERO_FOLIOS[0];
 
     <div class="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
       <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-amber)]">
-        Proyectos ejecutados y supervisados
+        Obras ejecutadas y supervisadas
       </p>
       <dl class="mt-2.5 mb-0 grid grid-cols-2 gap-x-5 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
         {
@@ -176,11 +161,8 @@ const initialFolio = HERO_FOLIOS[0];
 <script>
   const folioButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-folio-btn]'));
   const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-  const badgeText = document.getElementById('hero-badge-text');
   const titleEl = document.getElementById('hero-work-title');
   const locationEl = document.getElementById('hero-work-location');
-  const refEl = document.getElementById('hero-work-ref');
-  const entityEl = document.getElementById('hero-work-entity');
   const scopeEl = document.getElementById('hero-work-scope');
 
   function activateFolio(btn: HTMLButtonElement) {
@@ -197,11 +179,8 @@ const initialFolio = HERO_FOLIOS[0];
       slide.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
     }
 
-    if (badgeText) badgeText.textContent = btn.dataset.badge ?? '';
     if (titleEl) titleEl.textContent = btn.dataset.title ?? '';
     if (locationEl) locationEl.textContent = btn.dataset.location ?? '';
-    if (refEl) refEl.textContent = btn.dataset.ref ?? '';
-    if (entityEl) entityEl.textContent = btn.dataset.entity ?? '';
     if (scopeEl) scopeEl.textContent = btn.dataset.scope ?? '';
   }
 

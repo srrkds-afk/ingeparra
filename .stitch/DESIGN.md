@@ -1,8 +1,9 @@
 # INGEPARRA S.A.S. — Editorial Design System (Kobu Discipline × INGEPARRA Palette)
 
 ## Aesthetic Direction
-Architectural editorial gazette inspired by Kobu's disciplined restraint, re-engineered around the authentic institutional palette sampled from the official **INGEPARRA S.A.S.** emblem (`BROCHURE INGEPARRA S.A.S.ACTUALIZADO 22 DE OCT 2020.pdf`).
-- Real civil engineering & supervision photography acts as the primary expressive visual plane — unfiltered, sharp-edged (`0px` radius), zero gradients, zero drop shadows.
+Architectural editorial monograph inspired by Kobu's disciplined restraint, re-engineered around the authentic institutional palette sampled from the official **INGEPARRA S.A.S.** emblem (`BROCHURE INGEPARRA S.A.S.ACTUALIZADO 22 DE OCT 2020.pdf`).
+- Private engineering & construction company presentation — zero public-procurement search bars, zero contract prices/SMMLV figures, zero RUP codes. Every project is showcased transparently as real executed work.
+- Real civil engineering, construction, and field supervision photography acts as the primary expressive visual plane — unfiltered, sharp-edged (`0px` radius), zero gradients, zero drop shadows.
 - Structure comes exclusively from `1px` architectural hairlines, generous whitespace, and a clean humanist sans-serif pairing (`Jost` + `Plus Jakarta Sans`).
 - Supports both **Light (Warm Parchment × Deep Petrol)** and **Dark (Midnight Petrol × Warm Parchment)** via native CSS `color-scheme: light dark` and `light-dark()`.
 
@@ -12,14 +13,14 @@ Architectural editorial gazette inspired by Kobu's disciplined restraint, re-eng
 - `--brand-petrol-deep`: `#042A37` (Deep Petrol Ink — primary light-mode typography & hairlines)
 - `--brand-petrol`: `#016685` (Official Logo Gear Petrol Blue)
 - `--brand-petrol-mid`: `#014B63` (Mid Petrol structural accent)
-- `--brand-amber`: `#FEB801` (Official Logo Construction Gold/Amber — reserved strictly for micro-indicators such as featured badge dot & active hairline cues)
+- `--brand-amber`: `#FEB801` (Official Logo Construction Gold/Amber — reserved strictly for micro-indicators such as project discipline badge dots & active hairline cues)
 - `--brand-amber-deep`: `#945D00` (WCAG AA gold for light-mode text accents)
 - `--brand-terracotta`: `#D19358` (Official Logo Architectural Tower Terracotta)
 - `--brand-earth`: `#5F3600` (Official Logo Earth Brown)
 
 ### Semantic Surfaces & Ink (`light-dark()`)
 - `--bg-canvas`: `light-dark(#F7F4EE, #071921)` (Warm architectural parchment / Midnight petrol)
-- `--bg-surface`: `light-dark(#FFFFFF, #0D2530)` (Gallery white / Elevated petrol surface for badges & modal dialog)
+- `--bg-surface`: `light-dark(#FFFFFF, #0D2530)` (Gallery white / Elevated petrol surface for project badges & mobile dialog)
 - `--ink-primary`: `light-dark(#042A37, #F5F2EC)`
 - `--ink-secondary`: `light-dark(#2B4650, #C6D4D9)`
 - `--ink-muted`: `light-dark(#536C76, #8EA5AE)`
@@ -33,8 +34,15 @@ Architectural editorial gazette inspired by Kobu's disciplined restraint, re-eng
 - **Editorial Display (`--font-display`):** `'Jost', 'Gill Sans', 'Gill Sans MT', ui-sans-serif, system-ui, sans-serif` — weights `400`, `500` for headings, brand wordmark, and key figures.
 - **Clean UI & Editorial Sans (`--font-sans`):** `'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif` — weights `400`, `500`, `600` for body copy, navigation, badges, and metadata labels (`letter-spacing: 0.12em–0.14em` on uppercase labels, `font-variant-numeric: tabular-nums`). Zero monospace/robotic fonts.
 
+## Navigation & Information Architecture (Current Scope)
+- **Top Navbar:** Exclusively `Inicio`, `Nosotros`, `Experiencias` on the left (with native CSS `scroll-target-group: auto` scrollspy + `IntersectionObserver` fallback), centered official emblem + `INGEPARRA` wordmark, and theme toggle on the right. Zero search inputs or search modals.
+- **Section 1 (`#inicio`):** Clean full-bleed architectural hero (zero interventoría badges on top) + institutional summary ledger.
+- **Section 2 (`#nosotros`):** Asymmetric editorial monograph with real team & concrete-pouring photography, Misión, Visión (Industria 4.0 & SST), Propuesta de Valor, Política de Calidad, 5 Valores, 3 Áreas de Especialidad, and Dirección Técnica.
+- **Section 3 (`#experiencias`):** Discipline tags (`Todos`, `Interventoría`, `Construcción`, `Edificaciones`, `Mitigación y Protección`) placed exclusively inside the projects section; asymmetric photographic showcase of all 13 real pictured brochure works + full hairline ledger of all 25 additional executed projects.
+- **Closing Band:** Minimal Kobu hairline footer with giant edge-to-edge `INGEPARRA` display wordmark, Cúcuta address, email, and back-to-top anchor.
+
 ## Shapes, Elevation & Bans
-- **Radii:** `0px` for images, cards, buttons, and containers; `5px` exclusively for floating corner badges (`--radius-badge: 5px`).
+- **Radii:** `0px` for images, cards, buttons, and containers; `5px` exclusively for floating corner badges and discipline tags (`--radius-badge: 5px`).
 - **Elevation:** Zero `box-shadow`, zero `backdrop-filter` gradients on photography, zero colored filled CTA buttons.
-- **Content Rule:** Never display contract prices or SMMLV monetary amounts on public project cards/listings.
-- **Banned:** Pure `#000000`, robotic monospace labels, neon gradients, symmetric 3-card feature grids, emojis, fabricated statistics or testimonials.
+- **Content Rule:** Never display contract prices, SMMLV values, RUP codes, or government-style search inputs.
+- **Banned:** Pure `#000000`, robotic monospace labels, neon gradients, symmetric SaaS cards, emojis, fabricated statistics or testimonials.

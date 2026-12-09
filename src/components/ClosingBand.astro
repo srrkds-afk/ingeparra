@@ -1,0 +1,72 @@
+---
+import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
+---
+
+<footer
+  class="mx-auto w-full max-w-[1440px] border-t border-[var(--border-hairline)] px-[clamp(16px,2.5vw,36px)] pt-[clamp(36px,4.5vw,56px)] pb-[clamp(28px,3.5vw,44px)]"
+>
+  <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div class="min-w-0">
+      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--ink-primary)]">
+        {COMPANY.fullName}
+      </p>
+      <p class="editorial-label mt-1.5 mb-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
+        {COMPANY.address} · {COMPANY.city}
+      </p>
+      <p class="editorial-label mt-1 mb-0 text-[10.5px] font-medium text-[var(--accent-petrol)]">
+        <a
+          href={`mailto:${COMPANY.email}`}
+          class="text-inherit no-underline hover:underline"
+        >
+          {COMPANY.email}
+        </a>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <nav aria-label="Navegación de cierre" class="flex items-center gap-5">
+        {
+          NAV_ITEMS.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link editorial-label text-[10.5px] font-medium leading-none"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Kobu Circular Hairline Back-to-Top Control -->
+      <a
+        href="#inicio"
+        aria-label="Volver al inicio"
+        class="inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] no-underline transition-colors duration-150 hover:border-[var(--accent-petrol)] hover:text-[var(--accent-petrol)]"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Kobu Monumental Closing Wordmark -->
+  <div class="mt-[clamp(28px,4vw,48px)] overflow-hidden border-t border-[var(--border-hairline)] pt-5">
+    <p
+      aria-hidden="true"
+      class="font-editorial m-0 text-center text-[clamp(3.1rem,11.8vw,10.5rem)] font-medium uppercase leading-[0.94] tracking-[0.06em] text-[var(--ink-primary)] select-none"
+    >
+      {COMPANY.shortName}
+    </p>
+  </div>
+</footer>

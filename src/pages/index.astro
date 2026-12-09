@@ -2,11 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroSection from '../components/HeroSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 ---
 
 <BaseLayout>
   <Navbar />
   <main id="contenido-principal">
     <HeroSection />
+    <AboutSection />
+    <ProjectsSection />
   </main>
+  <ClosingBand />
 </BaseLayout>

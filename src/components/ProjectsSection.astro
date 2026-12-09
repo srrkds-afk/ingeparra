@@ -1,0 +1,318 @@
+---
+import {
+  EXECUTED_PROJECTS_LEDGER,
+  FEATURED_PROJECTS,
+  PROJECT_DISCIPLINES,
+} from '../data/ingeparra';
+
+// Kobu asymmetric column spans for the 13 photographic works when viewing "Todos"
+const ASYMMETRIC_SPANS = [
+  'md:col-span-12', // 0: Casa Campestre Recta Corozal (Diptych Lead)
+  'md:col-span-7', // 1: Parque Barrio Claret
+  'md:col-span-5', // 2: Aula Múltiple Ocaña
+  'md:col-span-5', // 3: Proyectos Municipales (Portrait surveyor)
+  'md:col-span-7', // 4: Coliseo Eustorgio Colmenares
+  'md:col-span-6', // 5: Pista Atletismo Centenario
+  'md:col-span-6', // 6: Garita Policía Barrio Bogotá
+  'md:col-span-4', // 7: Vías Terciarias Placa Huella
+  'md:col-span-4', // 8: Ronda Hídrica Ábrego
+  'md:col-span-4', // 9: Pavimentación Vías Urbanas
+  'md:col-span-4', // 10: Dormitorios Policía Metropolitana
+  'md:col-span-4', // 11: Remodelación Medimás Cúcuta
+  'md:col-span-4', // 12: Caseta Portería Norgas
+] as const;
+
+const ASPECT_CLASSES = [
+  'aspect-[16/8]', // 0: Diptych sides
+  'aspect-[16/10]', // 1: Parque Claret
+  'aspect-[4/3]', // 2: Aula Múltiple
+  'aspect-[4/5] md:aspect-[40/43]', // 3: Portrait surveyor (fits nicely next to Coliseo!)
+  'aspect-[16/11]', // 4: Coliseo Colmenares
+  'aspect-[16/10]', // 5: Pista Centenario
+  'aspect-[16/10]', // 6: Garita Policía Bogotá
+  'aspect-[16/10]', // 7: Vías terciarias
+  'aspect-[16/10]', // 8: Ronda hídrica Ábrego
+  'aspect-[16/10]', // 9: Vías urbanas
+  'aspect-[16/10]', // 10: Dormitorios Policía
+  'aspect-[16/10]', // 11: Medimás
+  'aspect-[16/10]', // 12: Norgas
+] as const;
+
+const totalProjectsCount = FEATURED_PROJECTS.length + EXECUTED_PROJECTS_LEDGER.length;
+---
+
+<section
+  id="experiencias"
+  tabindex="-1"
+  aria-labelledby="experiencias-heading"
+  class="below-fold-section mx-auto w-full max-w-[1440px] border-t border-[var(--border-hairline)] px-[clamp(16px,2.5vw,36px)] py-[clamp(56px,7vw,96px)]"
+>
+  <!-- Section Header -->
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-petrol)]">
+        Experiencias · Portafolio de obra real
+      </p>
+      <h2
+        id="experiencias-heading"
+        class="font-editorial mt-3 mb-0 text-[clamp(1.9rem,3vw,2.7rem)] font-normal leading-[1.14] tracking-[-0.012em] text-[var(--ink-primary)]"
+      >
+        Proyectos ejecutados y supervisados en terreno
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="m-0 max-w-[52ch] font-sans text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
+        Cada obra aquí presentada corresponde a proyectos reales diseñados, construidos o
+        supervisados directamente por nuestro equipo de ingeniería para clientes privados e
+        institucionales en Norte de Santander.
+      </p>
+    </div>
+  </div>
+
+  <!-- Discipline Tags Placed Inside the Projects Zone (Zero Search Bar) -->
+  <div
+    class="mt-8 flex flex-col justify-between gap-4 border-y border-[var(--border-hairline)] py-4 md:flex-row md:items-center"
+  >
+    <div
+      class="flex flex-wrap items-center gap-2.5"
+      role="group"
+      aria-label="Filtrar proyectos por especialidad"
+    >
+      {
+        PROJECT_DISCIPLINES.map((discipline, idx) => (
+          <button
+            type="button"
+            data-discipline-filter={discipline}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="discipline-tag"
+          >
+            <span class="discipline-dot" aria-hidden="true" />
+            <span>{discipline}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <p
+      id="projects-count-label"
+      class="editorial-label m-0 shrink-0 text-[10.5px] font-medium text-[var(--ink-muted)]"
+      aria-live="polite"
+    >
+      {totalProjectsCount} proyectos visibles
+    </p>
+  </div>
+
+  <!-- Part 1: Kobu Asymmetric Photographic Showcase (All 13 Illustrated Brochure Works) -->
+  <div
+    id="projects-gallery"
+    data-filtered="false"
+    class="mt-[clamp(32px,4vw,52px)] grid grid-cols-1 gap-x-7 gap-y-[clamp(36px,4.5vw,56px)] md:grid-cols-12"
+  >
+    {
+      FEATURED_PROJECTS.map((project, idx) => {
+        const defaultSpan = ASYMMETRIC_SPANS[idx] ?? 'md:col-span-6';
+        const filteredSpan = project.secondaryImage ? 'md:col-span-12' : 'md:col-span-6';
+        const aspectClass = ASPECT_CLASSES[idx] ?? 'aspect-[16/10]';
+
+        return (
+          <article
+            data-project-item
+            data-project-card
+            data-discipline={project.discipline}
+            data-default-span={defaultSpan}
+            data-filtered-span={filteredSpan}
+            class:list={['project-card flex flex-col', defaultSpan]}
+          >
+            {project.secondaryImage ? (
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    width={project.width}
+                    height={project.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="project-photo aspect-[16/9]"
+                  />
+                  <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
+                    <span class="kobu-badge">
+                      <span class="kobu-badge-dot" aria-hidden="true" />
+                      <span>{project.badge}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <img
+                    src={project.secondaryImage.src}
+                    alt={project.secondaryImage.alt}
+                    width={project.secondaryImage.width}
+                    height={project.secondaryImage.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="project-photo aspect-[16/9]"
+                  />
+                  <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
+                    <span class="kobu-badge">
+                      <span class="kobu-badge-dot" aria-hidden="true" />
+                      <span>{project.secondaryImage.caption}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div class="relative overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width={project.width}
+                  height={project.height}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[
+                    'project-photo',
+                    aspectClass,
+                    project.id === 'proyectos-municipales' && 'object-top',
+                  ]}
+                />
+                <div class="pointer-events-none absolute top-[12px] left-[12px] z-10">
+                  <span class="kobu-badge">
+                    <span class="kobu-badge-dot" aria-hidden="true" />
+                    <span>{project.badge}</span>
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <!-- Kobu Editorial Caption Below Photograph (Zero Card Background, Zero Shadow, Zero Price) -->
+            <div class="mt-3.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+              <h3 class="font-editorial m-0 text-[21px] font-medium leading-[1.24] text-[var(--ink-primary)]">
+                {project.title}
+              </h3>
+              <span class="editorial-label shrink-0 text-[10px] font-medium text-[var(--accent-terracotta)]">
+                {project.client}
+              </span>
+            </div>
+
+            <p class="editorial-label mt-1.5 mb-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
+              {project.location}
+            </p>
+
+            <p class="mt-2 mb-0 max-w-[62ch] font-sans text-[14px] leading-[1.56] text-[var(--ink-secondary)]">
+              {project.description}
+            </p>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- Part 2: Complete Historical Portfolio Ledger (All Remaining 25 Verified Projects — Zero Prices, Zero Search) -->
+  <div class="mt-[clamp(56px,7vw,92px)] border-t border-[var(--border-hairline)] pt-10">
+    <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+      <div>
+        <p class="editorial-label m-0 text-[10.5px] font-semibold text-[var(--accent-terracotta)]">
+          Trayectoria completa de obras y supervisiones
+        </p>
+        <h3 class="font-editorial mt-2 mb-0 text-[clamp(1.45rem,2.1vw,1.95rem)] font-normal leading-[1.2] text-[var(--ink-primary)]">
+          Más proyectos ejecutados por nuestro equipo
+        </h3>
+      </div>
+      <p class="editorial-label m-0 text-[10.5px] font-medium text-[var(--ink-muted)]">
+        Registro histórico real · 2002 – 2019
+      </p>
+    </div>
+
+    <ol
+      id="projects-ledger"
+      class="m-0 mt-7 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0"
+    >
+      {
+        EXECUTED_PROJECTS_LEDGER.map((item) => (
+          <li
+            data-project-item
+            data-discipline={item.discipline}
+            class="grid grid-cols-1 gap-3 py-4.5 lg:grid-cols-[190px_1fr_230px_76px] lg:items-baseline lg:gap-6"
+          >
+            <div>
+              <span class="kobu-badge">
+                <span class="kobu-badge-dot" aria-hidden="true" />
+                <span>{item.discipline}</span>
+              </span>
+            </div>
+
+            <div class="min-w-0">
+              <p class="font-editorial m-0 text-[17.5px] font-medium leading-[1.35] text-[var(--ink-primary)]">
+                {item.title}
+              </p>
+              <p class="editorial-label mt-1 mb-0 text-[10px] font-medium text-[var(--ink-muted)]">
+                {item.location}
+              </p>
+            </div>
+
+            <p class="m-0 font-sans text-[13.5px] leading-[1.45] text-[var(--ink-secondary)] lg:text-right">
+              {item.client}
+            </p>
+
+            <p class="editorial-label m-0 text-[11px] font-medium text-[var(--ink-muted)] lg:text-right">
+              {item.year}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-discipline-filter]'),
+  );
+  const projectItems = Array.from(document.querySelectorAll<HTMLElement>('[data-project-item]'));
+  const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const countLabel = document.getElementById('projects-count-label');
+
+  const ALL_SPAN_CLASSES = [
+    'md:col-span-12',
+    'md:col-span-7',
+    'md:col-span-6',
+    'md:col-span-5',
+    'md:col-span-4',
+  ];
+
+  function applyDisciplineFilter(selected: string) {
+    const isAll = selected === 'Todos';
+    let visibleCount = 0;
+
+    for (const btn of filterButtons) {
+      btn.setAttribute('aria-pressed', btn.dataset.disciplineFilter === selected ? 'true' : 'false');
+    }
+
+    for (const item of projectItems) {
+      const match = isAll || item.dataset.discipline === selected;
+      item.hidden = !match;
+      if (match) visibleCount++;
+    }
+
+    // Normalize grid spans when filtered so no orphan narrow columns remain
+    for (const card of projectCards) {
+      card.classList.remove(...ALL_SPAN_CLASSES);
+      const targetSpan = isAll
+        ? (card.dataset.defaultSpan ?? 'md:col-span-6')
+        : (card.dataset.filteredSpan ?? 'md:col-span-6');
+      card.classList.add(targetSpan);
+    }
+
+    if (countLabel) {
+      const suffix = visibleCount === 1 ? 'proyecto visible' : 'proyectos visibles';
+      countLabel.textContent = `${visibleCount} ${suffix}`;
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      applyDisciplineFilter(btn.dataset.disciplineFilter ?? 'Todos');
+    });
+  }
+</script>

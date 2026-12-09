@@ -1,5 +1,5 @@
 ---
-import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
+import { COMPANY, NAV_ITEMS } from '../data/ingeparra';
 ---
 
 <header
@@ -8,18 +8,25 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
   <div
     class="mx-auto grid h-[56px] w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[clamp(16px,2.5vw,36px)]"
   >
-    <!-- Left: Monospace Editorial Navigation (Desktop) / Menu Trigger (Mobile) -->
+    <!-- Left: Clean Editorial Navigation (Inicio · Nosotros · Experiencias) / Mobile Menu Trigger -->
     <div class="flex items-center">
-      <nav aria-label="Navegación principal" class="hidden items-center gap-6 lg:flex">
+      <nav
+        data-scrollspy
+        aria-label="Navegación principal"
+        class="hidden items-center gap-7 lg:flex"
+      >
         {
-          NAV_ITEMS.map((item) => (
-            <button
-              type="button"
-              data-open-directory={item.filter}
-              class="nav-link editorial-label cursor-pointer border-0 bg-transparent text-[11px] font-medium leading-none"
+          NAV_ITEMS.map((item, idx) => (
+            <a
+              href={item.href}
+              aria-current={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'nav-link editorial-label text-[11px] font-medium leading-none',
+                idx === 0 && 'target-current',
+              ]}
             >
               {item.label}
-            </button>
+            </a>
           ))
         }
       </nav>
@@ -49,7 +56,7 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
 
     <!-- Center: Official Emblem + Brand Wordmark -->
     <a
-      href="/"
+      href="#inicio"
       class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline transition-opacity duration-150 hover:opacity-80"
       aria-label={`${COMPANY.legalName} — Inicio`}
     >
@@ -66,8 +73,8 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
       </span>
     </a>
 
-    <!-- Right: Theme Toggle + Directory Search (Kobu Utility Pair) -->
-    <div class="flex items-center justify-end gap-4">
+    <!-- Right: Quiet Theme Toggle (No Search) -->
+    <div class="flex items-center justify-end">
       <button
         type="button"
         id="theme-toggle"
@@ -114,127 +121,9 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
           <span class="sr-only">Cambiar a tema claro</span>
         </span>
       </button>
-
-      <button
-        type="button"
-        id="search-trigger"
-        aria-haspopup="dialog"
-        aria-controls="search-dialog"
-        aria-label="Buscar obras, interventorías y experiencia RUP"
-        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-petrol)]"
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7.5" />
-          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4" />
-        </svg>
-      </button>
     </div>
   </div>
 </header>
-
-<!-- Native Light-Dismiss Directory / Search Dialog -->
-<dialog
-  id="search-dialog"
-  closedby="any"
-  aria-labelledby="search-dialog-title"
-  class="editorial-dialog"
->
-  <div class="flex max-h-[min(82dvh,660px)] flex-col">
-    <div
-      class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4"
-    >
-      <div class="flex items-center gap-3">
-        <span class="kobu-badge-dot" aria-hidden="true"></span>
-        <h2
-          id="search-dialog-title"
-          class="editorial-label m-0 text-[11px] font-semibold text-[var(--ink-primary)]"
-        >
-          Archivo y portafolio · INGEPARRA S.A.S.
-        </h2>
-      </div>
-      <form method="dialog">
-        <button
-          type="submit"
-          aria-label="Cerrar buscador"
-          class="editorial-label cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
-        >
-          ESC / Cerrar
-        </button>
-      </form>
-    </div>
-
-    <div class="border-b border-[var(--border-hairline)] px-5 py-3.5">
-      <label for="directory-search-input" class="sr-only">
-        Filtrar obras, servicios o contratos RUP
-      </label>
-      <input
-        id="directory-search-input"
-        type="search"
-        placeholder="Buscar por obra, municipio, contrato RUP o servicio..."
-        autocomplete="off"
-        class="w-full border-0 bg-transparent font-sans text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
-      />
-      <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
-        {
-          ['Todos', 'Obras', 'Interventoría', 'Servicios', 'Experiencia RUP', 'Nosotros'].map(
-            (cat) => (
-              <button
-                type="button"
-                data-category-chip={cat}
-                aria-pressed={cat === 'Todos' ? 'true' : 'false'}
-                class="editorial-label cursor-pointer border border-[var(--border-hairline)] bg-transparent px-2.5 py-1 text-[10px] font-medium text-[var(--ink-muted)] transition-colors aria-pressed:border-[var(--border-strong)] aria-pressed:text-[var(--ink-primary)]"
-              >
-                {cat}
-              </button>
-            ),
-          )
-        }
-      </div>
-    </div>
-
-    <div class="overflow-y-auto px-5 py-2" id="directory-results">
-      {
-        DIRECTORY_ITEMS.map((entry) => (
-          <article
-            data-entry-category={entry.category}
-            data-entry-search={`${entry.category} ${entry.title} ${entry.detail} ${entry.meta}`.toLowerCase()}
-            class="border-b border-[var(--border-hairline)] py-3.5 last:border-b-0"
-          >
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <span class="editorial-label text-[10px] font-semibold text-[var(--accent-terracotta)]">
-                {entry.category}
-              </span>
-              <span class="editorial-label text-[10px] font-medium text-[var(--ink-muted)]">{entry.meta}</span>
-            </div>
-            <h3 class="font-editorial mt-1 mb-0.5 text-[18px] font-medium leading-snug text-[var(--ink-primary)]">
-              {entry.title}
-            </h3>
-            <p class="m-0 font-sans text-[14px] leading-snug text-[var(--ink-secondary)]">
-              {entry.detail}
-            </p>
-          </article>
-        ))
-      }
-      <p
-        id="directory-empty"
-        hidden
-        class="editorial-label py-8 text-center text-[11px] font-medium text-[var(--ink-muted)]"
-      >
-        Sin coincidencias en el brochure institucional.
-      </p>
-    </div>
-  </div>
-</dialog>
 
 <!-- Native Light-Dismiss Mobile Navigation Dialog -->
 <dialog
@@ -247,7 +136,10 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
     <div
       class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4"
     >
-      <span id="mobile-nav-title" class="editorial-label text-[11px] font-semibold text-[var(--ink-primary)]">
+      <span
+        id="mobile-nav-title"
+        class="editorial-label text-[11px] font-semibold text-[var(--ink-primary)]"
+      >
         Navegación · INGEPARRA S.A.S.
       </span>
       <form method="dialog">
@@ -262,14 +154,14 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
     <nav aria-label="Navegación móvil" class="flex flex-col px-5 py-3">
       {
         NAV_ITEMS.map((item) => (
-          <button
-            type="button"
-            data-mobile-directory={item.filter}
-            class="editorial-label flex cursor-pointer items-center justify-between border-0 border-b border-[var(--border-hairline)] bg-transparent py-3.5 text-left text-[12px] font-medium text-[var(--ink-primary)] last:border-b-0"
+          <a
+            href={item.href}
+            data-mobile-nav-link
+            class="editorial-label flex items-center justify-between border-b border-[var(--border-hairline)] py-3.5 text-[12px] font-medium text-[var(--ink-primary)] no-underline last:border-b-0"
           >
             <span>{item.label}</span>
             <span aria-hidden="true">↗</span>
-          </button>
+          </a>
         ))
       }
     </nav>
@@ -305,8 +197,6 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
     }
   }
 
-  // Two-state toggle per modern-web-guidance dark-mode-toggle:
-  // Target = opposite of currently rendered scheme. If target matches OS preference, remove stored override.
   themeBtn?.addEventListener('click', () => {
     const stored = getStoredScheme();
     const systemScheme: 'light' | 'dark' = darkMedia.matches ? 'dark' : 'light';
@@ -332,98 +222,76 @@ import { COMPANY, DIRECTORY_ITEMS, NAV_ITEMS } from '../data/ingeparra';
     }
   });
 
-  // React to system theme changes only for listeners that read matchMedia; never strip stored override
   darkMedia.addEventListener('change', () => {
     applySchemeMeta(getStoredScheme());
   });
 
-  // Safari fallback for <dialog closedby="any">
-  function enableLightDismissFallback(dialog: HTMLDialogElement | null) {
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
-    dialog.addEventListener('click', (event) => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
+  // Mobile navigation dialog with Safari light-dismiss fallback
+  const mobileDialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
+  const mobileTrigger = document.getElementById('mobile-menu-trigger');
+
+  if (mobileDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    mobileDialog.addEventListener('click', (event) => {
+      if (event.target !== mobileDialog) return;
+      const rect = mobileDialog.getBoundingClientRect();
       const inside =
         rect.top <= event.clientY &&
         event.clientY <= rect.top + rect.height &&
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
-      if (!inside) dialog.close();
+      if (!inside) mobileDialog.close();
     });
   }
 
-  const searchDialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
-  const mobileDialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
-  const searchTrigger = document.getElementById('search-trigger');
-  const mobileTrigger = document.getElementById('mobile-menu-trigger');
-  const searchInput = document.getElementById('directory-search-input') as HTMLInputElement | null;
-  const emptyState = document.getElementById('directory-empty');
-  const categoryChips = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-category-chip]'),
-  );
-  const entryNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-entry-category]'));
-
-  enableLightDismissFallback(searchDialog);
-  enableLightDismissFallback(mobileDialog);
-
-  let activeCategory = 'Todos';
-
-  function filterDirectory() {
-    const query = (searchInput?.value ?? '').trim().toLowerCase();
-    let visibleCount = 0;
-
-    for (const node of entryNodes) {
-      const cat = node.dataset.entryCategory ?? '';
-      const haystack = node.dataset.entrySearch ?? '';
-      const matchCat = activeCategory === 'Todos' || cat === activeCategory;
-      const matchQuery = !query || haystack.includes(query);
-      const show = matchCat && matchQuery;
-      node.hidden = !show;
-      if (show) visibleCount++;
-    }
-
-    if (emptyState) {
-      emptyState.hidden = visibleCount > 0;
-    }
-  }
-
-  function setCategory(cat: string) {
-    activeCategory = cat;
-    for (const chip of categoryChips) {
-      chip.setAttribute('aria-pressed', chip.dataset.categoryChip === cat ? 'true' : 'false');
-    }
-    filterDirectory();
-  }
-
-  function openDirectory(category = 'Todos') {
-    setCategory(category);
-    if (searchInput) searchInput.value = '';
-    filterDirectory();
-    searchDialog?.showModal();
-    searchInput?.focus();
-  }
-
-  searchTrigger?.addEventListener('click', () => openDirectory('Todos'));
   mobileTrigger?.addEventListener('click', () => mobileDialog?.showModal());
-  searchInput?.addEventListener('input', filterDirectory);
 
-  for (const chip of categoryChips) {
-    chip.addEventListener('click', () => {
-      setCategory(chip.dataset.categoryChip ?? 'Todos');
-    });
-  }
-
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-open-directory]')) {
-    btn.addEventListener('click', () => {
-      openDirectory(btn.dataset.openDirectory ?? 'Todos');
-    });
-  }
-
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-mobile-directory]')) {
-    btn.addEventListener('click', () => {
-      const targetCat = btn.dataset.mobileDirectory ?? 'Todos';
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]')) {
+    link.addEventListener('click', () => {
       mobileDialog?.close();
-      openDirectory(targetCat);
     });
+  }
+
+  // Native CSS Scrollspy aria-current sync + IntersectionObserver fallback
+  const spyNav = document.querySelector<HTMLElement>('nav[data-scrollspy]');
+  const spyLinks = spyNav ? Array.from(spyNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) : [];
+
+  if (spyLinks.length > 0) {
+    const supportsScrollTargetGroup =
+      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
+
+    if (supportsScrollTargetGroup) {
+      // Remove fallback class so native :target-current exclusively drives visual state
+      for (const link of spyLinks) {
+        link.classList.remove('target-current');
+      }
+      const syncAriaCurrent = () => {
+        const currentLink = spyNav?.querySelector<HTMLAnchorElement>('a:target-current');
+        for (const link of spyLinks) {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        }
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+    } else {
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const id = entry.target.getAttribute('id');
+            for (const link of spyLinks) {
+              const isActive = link.getAttribute('href') === `#${id}`;
+              link.classList.toggle('target-current', isActive);
+              link.setAttribute('aria-current', isActive ? 'true' : 'false');
+            }
+          }
+        },
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+      );
+
+      for (const section of sections) {
+        observer.observe(section);
+      }
+    }
   }
 </script>
